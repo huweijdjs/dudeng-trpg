@@ -5,6 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, maximum-scale=1.0, user-scalable=no">
 <meta name="theme-color" content="#0b0e13">
 <title>渡灯 · 寒水渡一夜</title>
+<link rel="preconnect" href="https://miaoda.feishu.cn">
+<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Serif+SC:wght@400;600;700;900&display=swap">
 <style>
 :root{
   --gold:#e8b06a; --gold-dim:#9c7a4f; --ink:#e9e0cf; --muted:#9b9485;
@@ -14,7 +16,7 @@
 html,body{margin:0;padding:0}
 body{
   background:#07090d;color:var(--ink);
-  font-family:"Noto Serif SC","Songti SC","STSong","SimSun","Source Han Serif SC",serif;
+  font-family:"Noto Serif SC","Songti SC","STSong","SimSun","Source Han Serif SC","Noto Serif CJK SC",serif;
   min-height:100dvh;overflow-x:hidden;-webkit-text-size-adjust:100%;
   background-image:radial-gradient(120% 55% at 50% 0%,#182231 0%,#0a0e15 55%,#05070a 100%);
   background-attachment:fixed;
@@ -25,46 +27,69 @@ body::before{
   animation:rain 1.1s linear infinite;
 }
 @keyframes rain{from{transform:translateY(-10px)}to{transform:translateY(10px)}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@keyframes dmgflash{0%{opacity:0}20%{opacity:1}100%{opacity:0}}
+@keyframes pulseGlow{0%,100%{box-shadow:0 0 16px rgba(190,70,40,.45)}50%{box-shadow:0 0 26px rgba(230,110,60,.75)}}
 #app{position:relative;z-index:1;max-width:560px;margin:0 auto;min-height:100dvh;display:flex;flex-direction:column;
   padding:calc(10px + env(safe-area-inset-top)) 16px calc(22px + env(safe-area-inset-bottom));}
 .top{display:flex;align-items:center;gap:8px;padding:6px 0}
 .seal{width:34px;height:34px;border-radius:8px;background:linear-gradient(160deg,#b33a2b,#7d1f16);color:#ffe9c7;
-  display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:700;box-shadow:0 0 16px rgba(190,70,40,.45);transform:rotate(-3deg);flex:none}
-.brand{font-size:15px;letter-spacing:.28em;color:#d9c8a8;margin-right:auto}
-.tbtn{width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:rgba(255,255,255,.03);
-  color:var(--gold);font-size:14px;font-family:inherit;display:flex;align-items:center;justify-content:center;padding:0}
+  display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:700;transform:rotate(-3deg);flex:none;
+  animation:pulseGlow 4.5s ease-in-out infinite}
+.brand{font-size:15px;letter-spacing:.24em;color:#d9c8a8;margin-right:auto;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.brand .who{font-size:12px;letter-spacing:.06em;color:#a08e72;margin-left:8px}
+.tbtn{width:42px;height:42px;border-radius:50%;border:1px solid var(--line);background:rgba(255,255,255,.03);
+  color:var(--gold);font-size:14px;font-family:inherit;display:flex;align-items:center;justify-content:center;padding:0;flex:none;cursor:pointer}
 .tbtn:active{background:rgba(232,176,106,.15)}
-.stats{display:flex;gap:10px;align-items:center;font-size:12.5px;color:#bfb39e;margin:2px 0 4px}
+.stats{display:flex;gap:10px;align-items:center;font-size:12.5px;color:#bfb39e;margin:2px 0 4px;border-radius:8px;padding:2px 0}
+.stats.hit{animation:shake .35s ease}
+@keyframes shake{0%,100%{transform:none}25%{transform:translateX(-4px)}50%{transform:translateX(4px)}75%{transform:translateX(-2px)}}
+.stats.hit .hp i{background:#e2553b}
 .hp{flex:1;height:8px;border-radius:99px;background:rgba(255,255,255,.08);overflow:hidden}
 .hp i{display:block;height:100%;background:linear-gradient(90deg,#b5462f,#e08c4a);border-radius:99px;transition:width .25s}
 .chips{display:flex;flex-wrap:wrap;gap:6px;margin:2px 0 2px}
 .chip{display:inline-flex;align-items:center;padding:2px 9px;border:1px solid var(--line);border-radius:99px;font-size:11.5px;color:var(--gold);background:rgba(232,176,106,.06)}
 .chapter{margin:14px 0 4px;font-size:12px;letter-spacing:.3em;color:var(--gold);opacity:.92}
+.story{animation:fadeUp .38s ease both}
 .story p{font-size:16.5px;line-height:1.95;margin:0 0 14px;letter-spacing:.02em;text-align:justify;color:#e7dfd0}
-.story p.lit{color:#f5dcae}
 .choices{margin-top:4px;padding-bottom:8px}
 .choice{display:block;width:100%;text-align:left;margin:10px 0 0;padding:14px 15px;border-radius:14px;border:1px solid var(--line);
   background:linear-gradient(180deg,rgba(30,38,52,.66),rgba(16,21,30,.72));color:#efe6d4;font:inherit;font-size:16px;line-height:1.45;
-  min-height:52px;touch-action:manipulation;cursor:pointer}
+  min-height:52px;touch-action:manipulation;cursor:pointer;animation:fadeUp .3s ease both}
 .choice:active{transform:scale(.985);background:rgba(232,176,106,.12)}
-.choice .hint{display:block;margin-top:4px;font-size:12px;color:#b6905f;letter-spacing:.03em}
+.choice .hint{display:block;margin-top:4px;font-size:12.5px;color:#c19a66;letter-spacing:.03em}
 .choice.dis{opacity:.38}
 .enemy{margin-top:10px;padding:14px;border-radius:16px;border:1px solid rgba(190,70,60,.35);background:rgba(50,16,14,.35)}
 .enemy h3{margin:0 0 6px;font-size:18px;letter-spacing:.08em;color:#f0d3c0}
 .ebar{height:10px;border-radius:99px;background:rgba(255,255,255,.08);overflow:hidden}
 .ebar i{display:block;height:100%;background:linear-gradient(90deg,#7c1f18,#d0503a);border-radius:99px;transition:width .25s}
 .emeta{display:flex;justify-content:space-between;font-size:12px;color:#c9a58f;margin-top:5px}
+.ally{display:flex;align-items:center;gap:8px;margin:10px 0 0;padding:10px 12px;border-radius:12px;
+  border:1px solid rgba(120,170,220,.3);background:rgba(30,50,72,.35);font-size:13px;color:#cfe0f0}
+.abar{flex:1;height:7px;border-radius:99px;background:rgba(255,255,255,.08);overflow:hidden}
+.abar i{display:block;height:100%;background:linear-gradient(90deg,#3b7fb5,#7cc0ee);border-radius:99px;transition:width .25s}
 .blog{margin:12px 0 2px;padding:10px 12px;border-left:2px solid var(--gold-dim);background:rgba(0,0,0,.24);font-size:13px;line-height:1.75;color:#cbbfa9;border-radius:0 10px 10px 0}
 .blog div{margin-bottom:2px}
 .sect{font-size:12px;letter-spacing:.2em;color:var(--gold-dim);margin:16px 0 0}
 .overlay{position:fixed;inset:0;z-index:80;background:rgba(3,5,8,.82);display:flex;align-items:center;justify-content:center;padding:18px}
 .overlay.hidden{display:none}
-.modal{width:100%;max-width:400px;max-height:86dvh;overflow:auto;border-radius:18px;border:1px solid var(--line);
-  background:linear-gradient(180deg,#151b26,#0b0f15);padding:20px 18px;box-shadow:0 20px 60px rgba(0,0,0,.65)}
+.modal{width:100%;max-width:420px;max-height:86dvh;overflow:auto;border-radius:18px;border:1px solid var(--line);
+  background:linear-gradient(180deg,#151b26,#0b0f15);padding:18px 16px;box-shadow:0 20px 60px rgba(0,0,0,.65);animation:fadeUp .2s ease both}
 .modal h2{margin:0 0 10px;font-size:18px;color:var(--gold);letter-spacing:.1em}
+.modal h3{margin:12px 0 6px;font-size:15px;color:#f0d9b0;letter-spacing:.06em}
 .modal p,.modal li{font-size:14px;line-height:1.8;color:#d9d0bf}
 .modal ul{padding-left:18px;margin:6px 0}
-.modal .close{margin-top:14px;width:100%;padding:12px;border-radius:12px;border:1px solid var(--line);background:rgba(232,176,106,.1);color:var(--gold);font:inherit;font-size:15px}
+.modal .close{margin-top:10px;width:100%;padding:12px;border-radius:12px;border:1px solid var(--line);background:rgba(232,176,106,.1);color:var(--gold);font:inherit;font-size:15px;cursor:pointer}
+.tabs{display:flex;gap:6px;margin:0 0 12px;border-bottom:1px solid rgba(255,255,255,.07);padding-bottom:10px}
+.tab{flex:1;padding:9px 4px;border-radius:10px;border:1px solid transparent;background:transparent;color:#b8ad98;font:inherit;font-size:14.5px;letter-spacing:.08em;cursor:pointer}
+.tab.on{color:#f5dcae;background:rgba(232,176,106,.12);border-color:var(--line)}
+.clue{padding:10px 12px;border:1px solid rgba(232,176,106,.18);border-radius:12px;margin-bottom:8px;background:rgba(255,255,255,.02)}
+.clue h4{margin:0 0 4px;font-size:14.5px;color:#f0d9b0;letter-spacing:.05em}
+.clue p{margin:0;font-size:13.5px;line-height:1.7}
+.setrow{display:flex;justify-content:space-between;align-items:center;padding:11px 2px;border-bottom:1px solid rgba(255,255,255,.06);font-size:15px}
+.tog{padding:7px 18px;border-radius:99px;border:1px solid var(--line);background:rgba(232,176,106,.1);color:var(--gold);font:inherit;font-size:14px;cursor:pointer}
+.setrow .tog.on{background:rgba(232,176,106,.25);color:#ffe3b3}
+.muted{color:#9b9485;font-size:12.5px}
 .dnum{font:700 66px/1.05 Georgia,serif;color:#ffd8a0;text-shadow:0 0 26px rgba(255,170,80,.45);margin-top:6px}
 .dform{font-size:15px;color:#cfc3ac;margin-top:6px}
 .dres{font-size:22px;margin-top:10px;letter-spacing:.1em}
@@ -73,9 +98,13 @@ body::before{
 .bigseal{width:84px;height:84px;border-radius:16px;background:linear-gradient(160deg,#b33a2b,#6f1711);display:flex;align-items:center;justify-content:center;
   font-size:44px;font-weight:900;color:#ffe9c7;box-shadow:0 0 50px rgba(200,70,40,.35);transform:rotate(-3deg)}
 .hero h1{font-size:42px;letter-spacing:.3em;margin:22px 0 4px;font-weight:700;text-indent:.3em}
-.hero .sub{color:#c8b28f;font-size:14px;letter-spacing:.18em;margin:0 0 26px}
-.hero .intro{color:#9d9482;font-size:12.5px;letter-spacing:.08em;margin:0 0 34px}
+.hero .sub{color:#c8b28f;font-size:14px;letter-spacing:.18em;margin:0 0 22px}
+.hero .intro{color:#9d9482;font-size:12.5px;letter-spacing:.08em;margin:0 0 20px}
 .hero .choice{text-align:center}
+.tprog{width:100%;margin:0 0 20px;font-size:12px;color:#a08e72;letter-spacing:.1em}
+.tdots{display:flex;justify-content:center;gap:6px;margin-top:8px}
+.tdot{width:44px;padding:5px 0;border-radius:8px;border:1px dashed rgba(232,176,106,.22);font-size:10.5px;color:#5f5a50;line-height:1.35}
+.tdot.got{border-style:solid;border-color:rgba(232,176,106,.5);color:#e9c98f;background:rgba(232,176,106,.08)}
 .foot{font-size:11.5px;color:#6f6a5d;text-align:center;letter-spacing:.06em;margin-top:18px}
 .cardpick{padding:14px 15px;border-radius:16px;border:1px solid var(--line);background:linear-gradient(180deg,rgba(30,38,52,.62),rgba(16,21,30,.7));margin-top:12px}
 .cardpick h3{margin:0;font-size:18px;letter-spacing:.08em;color:#f4e2bd}
@@ -86,7 +115,22 @@ body::before{
 .endwrap{padding:30px 2px 10px}
 .endwrap .ekicker{font-size:12px;letter-spacing:.3em;color:var(--gold)}
 .endwrap h2{font-size:28px;letter-spacing:.14em;margin:8px 0 16px;color:#f6dcab}
-.endsum{margin-top:10px;font-size:13px;color:#97a0ad}
+.endsum{margin-top:10px;font-size:13px;color:#97a0ad;line-height:1.8}
+.egrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0 4px}
+.ecell{padding:9px 6px;border:1px dashed rgba(232,176,106,.22);border-radius:10px;text-align:center;color:#6f6a60;font-size:11.5px;line-height:1.5}
+.ecell b{display:block;font-size:13.5px;letter-spacing:.04em;color:#5f5a50}
+.ecell.got{border-style:solid;border-color:rgba(232,176,106,.4);background:rgba(232,176,106,.07)}
+.ecell.got b{color:#f2d7a6}
+.newending{display:inline-block;margin:0 0 10px;padding:4px 12px;border-radius:99px;border:1px solid rgba(232,176,106,.5);background:rgba(232,176,106,.14);color:#ffd9a0;font-size:12px;letter-spacing:.16em}
+.toast{position:fixed;left:50%;bottom:calc(26px + env(safe-area-inset-bottom));transform:translate(-50%,16px);z-index:120;padding:10px 16px;border-radius:99px;
+  background:rgba(20,26,36,.95);border:1px solid var(--line);color:#f0d9b0;font-size:13.5px;letter-spacing:.04em;opacity:0;transition:all .28s;
+  box-shadow:0 10px 30px rgba(0,0,0,.5);pointer-events:none;max-width:86vw;text-align:center}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.dmg-vignette{position:fixed;inset:0;pointer-events:none;z-index:60;box-shadow:inset 0 0 120px 30px rgba(190,30,20,.55);opacity:0;animation:dmgflash .5s ease-out}
+.whisper{font-size:13.5px !important;color:#8f84a6 !important;font-style:italic;letter-spacing:.2em;text-align:center !important;opacity:.9}
+@media (prefers-reduced-motion: reduce){
+  body::before,.seal,.story,.choice,.modal{animation:none !important}
+}
 </style>
 </head>
 <body>
@@ -94,8 +138,8 @@ body::before{
 <div id="overlay" class="overlay hidden"></div>
 <script>
 'use strict';
-/* ================= 数据 ================= */
 const SAVE_KEY = 'dudeng_save_v1';
+const META_KEY = 'dudeng_meta_v1';
 
 const CHARS = {
   shen: {
@@ -103,139 +147,276 @@ const CHARS = {
     brief:'剑盾在手的雇佣武人。血厚、正面强攻，靠「回气」与「动作如潮」硬吃硬打。',
     mods:{力:3,敏:1,体:2,智:0,感:1,魅:0},
     skills:{'察觉':3,'调查':0,'洞悉':1,'游说':0,'威吓':2,'巧手':1,'隐匿':1,'宗教':0,'历史':0,'运动':5},
-    feats:['长剑 +5 命中，1d8+3 挥砍，暴击 19–20','回气（附赠，每场 1 次）：回复 1d10+3','动作如潮（每场 1 次）：追加一次长剑攻击']
+    feats:['长剑 +5 命中，1d8+3 挥砍，暴击 19–20','回气（附赠，每场 1 次）：回复 1d10+3','动作如潮（每场 1 次）：追加一次长剑攻击','死亡豁免（每局首次倒地）：d20 ≥ 10 稳住伤势，回复 1 点生命']
   },
   suque: {
     id:'suque', name:'苏雀', role:'人类 · 游荡者（盗贼）3 级', hp:21, ac:14,
     brief:'雨夜里最会藏的人。靠「隐匿」拿到优势与 2d6 偷袭，一击致命。',
     mods:{力:0,敏:3,体:1,智:1,感:1,魅:2},
     skills:{'察觉':3,'调查':3,'洞悉':3,'游说':4,'威吓':2,'巧手':5,'隐匿':7,'宗教':1,'历史':1,'运动':0},
-    feats:['细剑 +5 命中，1d8+3 穿刺；潜行就绪时优势并 +2d6 偷袭','灵巧动作（附赠）：隐匿（+7 vs DC 13）或撤离（敌方劣势）','专精：隐匿 +7、巧手 +5']
+    feats:['细剑 +5 命中，1d8+3 穿刺；潜行就绪时优势并 +2d6 偷袭','灵巧动作（附赠）：隐匿（+7 vs DC 13）或撤离（敌方劣势）','专精：隐匿 +7、巧手 +5','死亡豁免（每局首次倒地）：d20 ≥ 10 稳住伤势，回复 1 点生命']
   },
   xuanzhen: {
     id:'xuanzhen', name:'玄真', role:'人类 · 牧师（生命领域）3 级', hp:24, ac:16,
     brief:'云游道士，能打能奶。灵体武器自动输出，治愈真言与引导神力保命。',
     mods:{力:2,敏:0,体:2,智:0,感:3,魅:1},
     skills:{'察觉':5,'调查':0,'洞悉':5,'游说':3,'威吓':1,'巧手':0,'隐匿':0,'宗教':5,'历史':2,'运动':2},
-    feats:['圣火术：敏捷豁免 DC 13，失败 1d8 光耀','灵体武器（附赠，持续 3 轮）：每轮 +5 命中，1d8+3','治愈真言（附赠，4 次）：1d4+3；引导神力：回复 15（每场 1 次）']
+    feats:['圣火术：敏捷豁免 DC 13，失败 1d8 光耀','灵体武器（附赠，持续 3 轮）：召唤当回合立刻攻击一次，之后每轮 +5 命中，1d8+3','治愈真言（附赠，4 次）：1d4+6（含生命门徒 +3）','引导神力·维持生命（动作，每场 1 次）：回复至多 15 点，但不能超过生命上限的一半','死亡豁免（每局首次倒地）：d20 ≥ 10 稳住伤势，回复 1 点生命']
   },
   baiyan: {
     id:'baiyan', name:'白砚', role:'高等精灵 · 法师（塑能）3 级', hp:17, ac:12,
     brief:'脆皮高爆发。魔法飞弹必中、灼热射线三连，记得先给自己套「护盾术」。',
     mods:{力:-1,敏:2,体:1,智:3,感:1,魅:0},
     skills:{'察觉':3,'调查':5,'洞悉':3,'游说':0,'威吓':0,'巧手':2,'隐匿':2,'宗教':5,'历史':5,'运动':-1},
-    feats:['火焰箭（戏法）：+5 命中，1d10 火焰','魔法飞弹（1 环，4 次）：3 发必中，各 1d4+1','灼热射线（2 环，2 次）：3 道 +5 射线，各 2d6','护盾术（反应，1 环）：AC +5 至下次受击']
+    feats:['火焰箭（戏法）：+5 命中，1d10 火焰','魔法飞弹（1 环，4 次）：3 发必中，各 1d4+1','灼热射线（2 环，2 次）：3 道 +5 射线，各 2d6','护盾术（反应，1 环）：AC +5 至下次受击','死亡豁免（每局首次倒地）：d20 ≥ 10 稳住伤势，回复 1 点生命']
   }
 };
-
 const ENDINGS = {
-  true:{ k:'结局 · 灯灭', t:'灯灭了。', c:'#ffd9a0',
+  true:{ n:'灯灭', k:'结局 · 灯灭', t:'灯灭了。', c:'#ffd9a0',
     text:['命灯在你手里熄了。岑婆发出一声尖锐的嘶叫，身形像被雨水泡烂的纸一样塌下去，化作一摊黑水，被河水卷走。',
           '天亮时，雾散了。',
           '小满在渡口醒来，揉着眼睛喊爹。老陈抱着女儿哭得像个孩子，周九在旁边拼命抹眼泪，阿灰咧开嘴，第一次笑出了声。',
           '柳娘站在客栈门口，朝你深深福了一福。没人知道她脸上的皱纹，是从哪一刻起爬回来的。'],
     line:'你吹灭了灯，也吹散了三十年的雾。' },
-  mist:{ k:'结局 · 雾散', t:'她还会回来的。', c:'#cfe0f0',
+  mist:{ n:'雾散', k:'结局 · 雾散', t:'她还会回来的。', c:'#cfe0f0',
     text:['岑婆的身影被你打散成一团水雾，缩回了河里。',
           '可那盏青铜命灯还亮着——灯芯上的人发，还在烧。',
           '天亮后，渡口恢复了平静。老陈连夜带着小满搬走了。柳娘望着河面，轻声说：「十年。十年后它还会醒。」',
           '你离开了寒水渡。身后，那盏青灯在水底一闪一闪。'],
     line:'提示：如果能先寻到并吹灭命灯，这一夜可以有不一样的结局。' },
-  sacrifice:{ k:'结局 · 替灯', t:'你的名字，写上了灯。', c:'#f3d7a6',
+  sacrifice:{ n:'替灯', k:'结局 · 替灯', t:'你的名字，写上了灯。', c:'#f3d7a6',
     text:['你提起笔，在河灯上写下自己的名字。',
           '纸船缓缓离岸，像三十年前的柳素一样，漂向河心的雾。雾里传来许多人轻声念名字的声音，然后，一切归于寂静。',
           '天亮时，小满平安回到了父亲身边。从那天起，寒水渡口多了一盏永不熄灭的河灯——老人们说，那盏灯护着这方水土，再也不用人去「渡」了。'],
     line:'你替她上了灯。' },
-  contract:{ k:'结局 · 毁约', t:'契书碎了。', c:'#f0c4a8',
+  contract:{ n:'毁约', k:'结局 · 毁约', t:'契书碎了。', c:'#f0c4a8',
     text:['你掏出那张泛黄的契书，当众撕得粉碎。',
           '雾里传来一声撕心裂肺的惨叫。客栈的方向，柳娘的身影在灯影里猛地佝偻下去——三十年被偷走的岁月一口气追了上来。她朝你的方向望了一眼，好像是笑了一下，随后化成一撮灰烬。',
           '岑婆失去了拴在人间的锚，尖叫着沉回河底。小满醒了过来，拉着你的衣角问：「那个婆婆呢？」',
           '你说：「走了。以后都不会再来了。」'],
     line:'你撕碎了契书，也撕碎了柳素三十年的命。' },
-  flee:{ k:'结局 · 逃离', t:'你没有回头。', c:'#b8c4cf',
+  flee:{ n:'逃离', k:'结局 · 逃离', t:'你没有回头。', c:'#b8c4cf',
     text:['你转身冲进雨里，一口气跑出寒水渡。身后传来纸船靠岸的轻响，你没有回头。',
           '你活着离开了这里。',
           '只是从那以后，每年这一夜，你都会梦见一盏青色的灯，从漆黑的河面上慢慢漂过来。'],
     line:'你活了下来。' },
-  death:{ k:'结局 · 灯灭人亡', t:'你的灯，灭了。', c:'#d59a8c',
+  death:{ n:'灯灭人亡', k:'结局 · 灯灭人亡', t:'你的灯，灭了。', c:'#d59a8c',
     text:['你的眼前一黑，雨水打在脸上。',
           '最后听见的，是雾里那个女人在轻轻数名字。',
           '——下一个名字，会是谁的呢？'],
-    line:'雨还在下。' }
+    line:'雨还在下。' },
+  hollow:{ n:'无名', k:'结局 · 无名', t:'河记得你的名字。', c:'#9fb4c8',
+    text:['你不再害怕那盏灯了。',
+          '你一步一步走进河里。水漫过脚踝、膝盖、胸口——一点也不冷。雾里传来许多人轻声念名字的声音，这一次，你听清了自己的。',
+          '第二年雨夜，又有一个赶路人推开了孤灯客栈的门。柳素把一碗姜汤推到他面前，笑得很客气：「住店可以。只是今晚亥时以后——别点灯，别照水。」',
+          '柜台后那盏新挂上的河灯，绿火轻轻晃了一下。'],
+    line:'你成了它的一部分。' }
 };
+const ENDING_ORDER = ['true','mist','sacrifice','contract','flee','death','hollow'];
 
-let S = null;
+/* 手记里的线索条目（全部由 S.flags 中的键记录） */
+const CLUES = {
+  liuniang: { t:'柳素', d:'守店的女子，说她叫“柳素”，是柳娘的女儿。可柳娘十六年前就过世了。' },
+  liuOdd: { t:'柳娘的反应', d:'一提到“柳娘”，她擦碗的手停了一下，说“柳娘是我娘”。账本上最后一任老板娘，也叫柳素。' },
+  hall: { t:'客栈大堂', d:'柜台后写着“渡灯”二字的旧账本，记着历年摆渡人的名字；墙上挂满了老河灯。' },
+  book: { t:'《渡灯簿》', d:'账本上“柳素”的名字出现了三次，相隔十几年——像是同一个人，从来没老过。' },
+  agui: { t:'阿灰的河灯', d:'哑巴伙计阿灰擦的青铜河灯怎么也擦不干。他指了指后院，又指了指河，用力摇头。' },
+  riverGlow: { t:'河心的绿光', d:'渡口河心有一点绿光，一明一灭，像有人在水底提着一盏灯。' },
+  liuTruth: { t:'柳素的真话', d:'“供桌下面的暗格里，有盏灯。记住，要灭的是灯，不是人。”' },
+  chen: { t:'老陈的警告', d:'老船夫老陈说，寒水渡每隔些年就要“走一个人”。他叫你半夜别靠近河滩。' },
+  zhou: { t:'疯道士周玄', d:'他说岑婆不是人，是“借水还魂的老东西”，靠一盏灯吊着命。灯在河神庙，毁灯即破法。' },
+  rope2: { t:'墙上的绳印', d:'墙上挂过绳子的痕迹下，地板被磨出了一个凹坑。有人在这里日复一日做过同一件事。' },
+  mural: { t:'河神娶亲壁画', d:'壁画记着：送灯入河的人，自己便成了灯。' },
+  stele: { t:'断碑', d:'“……灯在约在，灯灭约毁。寒水渡灯，代不乏人。”——摆渡人的契约，刻在灯里。' },
+  kid: { t:'小满', d:'柳素的女儿，缩在神龛边。她说：“娘说，今晚必须把我送到河对岸去。”' },
+  blessing: { t:'河神的庇佑', d:'你在河神像前上了香。香灰落下的样子，像是应了。' },
+  hagTalk: { t:'岑婆', d:'提灯的驼背老太婆。她说：“灯在，约在。”' },
+  hagLamp: { t:'灯的下落', d:'岑婆说漏了嘴：“凡人碰不到那盏灯的。”——灯，在河神庙里。' },
+  lamp: { t:'命灯', d:'青铜河灯，灯芯燃着一豆绿火，烧的是一缕人发。吹灭它，岑婆便失去不死。' },
+  contract: { t:'契书', d:'发黄的契书，落款处是柳素的指印。当众撕毁，契约即毁。' },
+  abyss: { t:'空白里的东西', d:'壁画末尾的空白不是没画完——是一团正在转身的、说不清形状的东西。不是河神。比神老得多。『渡灯』，是喂它的法子。' },
+  memeDeep: { t:'渡灯纹（模因）', d:'你已经停不下地想它。你隐约"看见"：每一盏河灯里都住着一个名字——灯，就是名字。这不是知识，是把你和它拴在一起的那根绳。' },
+  deduced: { t:'这一夜的真相', d:'柳素就是柳娘；岑婆靠命灯不死；「渡灯」渡走的是一个名字；小满要做下一盏灯，替柳素守店十年。' },
+};
+const TOTAL_CLUES = Object.keys(CLUES).length;
 
-/* ================= 工具 ================= */
-const app = () => document.getElementById('app');
-const ov = () => document.getElementById('overlay');
-const rng = n => Math.floor(Math.random()*n) + 1;
+/* 跨局元数据：结局收集 + 设置 */
+let META = { endings:{}, sound:true, vibrate:true };
+function loadMeta(){
+  try{
+    const m = JSON.parse(localStorage.getItem(META_KEY) || 'null');
+    if(m && typeof m === 'object'){
+      META = Object.assign({ endings:{}, sound:true, vibrate:true }, m);
+      if(!META.endings || typeof META.endings !== 'object') META.endings = {};
+    }
+  }catch(e){}
+}
+function saveMeta(){ try{ localStorage.setItem(META_KEY, JSON.stringify(META)); }catch(e){} }
 
-function rollExpr(expr){
-  const m = /^(\d*)d(\d+)([+-]\d+)?$/.exec(expr);
-  const n = parseInt(m[1]||'1',10), sides = parseInt(m[2],10), add = m[3]?parseInt(m[3],10):0;
-  let sum = 0, rolls = [];
-  for(let i=0;i<n;i++){ const r = rng(sides); rolls.push(r); sum += r; }
-  return { total: sum + add, rolls, add };
+/* ---------- 程序化音效（WebAudio，无外部素材） ---------- */
+const SFX = (()=>{
+  let ctx = null, master = null, rain = null;
+  function ensure(){
+    try{
+      if(ctx){ if(ctx.state === 'suspended') ctx.resume().catch(()=>{}); return ctx; }
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if(!AC) return null;
+      ctx = new AC();
+      master = ctx.createGain(); master.gain.value = META.sound ? 1 : 0; master.connect(ctx.destination);
+    }catch(e){ ctx = null; }
+    return ctx;
+  }
+  function tone(f, dur, type, vol, delay, to){
+    if(!META.sound) return; const c = ensure(); if(!c) return;
+    try{
+      const t0 = c.currentTime + (delay || 0), o = c.createOscillator(), g = c.createGain();
+      o.type = type || 'sine'; o.frequency.setValueAtTime(f, t0);
+      if(to) o.frequency.exponentialRampToValueAtTime(to, t0 + dur);
+      g.gain.setValueAtTime(0.0001, t0);
+      g.gain.exponentialRampToValueAtTime(vol || 0.07, t0 + 0.012);
+      g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+      o.connect(g); g.connect(master); o.start(t0); o.stop(t0 + dur + 0.05);
+    }catch(e){}
+  }
+  function noise(dur, vol, freq, delay, q){
+    if(!META.sound) return; const c = ensure(); if(!c) return;
+    try{
+      const t0 = c.currentTime + (delay || 0), n = Math.max(1, Math.floor(c.sampleRate * dur));
+      const buf = c.createBuffer(1, n, c.sampleRate), d = buf.getChannelData(0);
+      for(let i=0;i<n;i++) d[i] = (Math.random()*2-1) * Math.pow(1 - i/n, 1.4);
+      const src = c.createBufferSource(); src.buffer = buf;
+      const f = c.createBiquadFilter(); f.type = 'lowpass'; f.frequency.value = freq || 1200; f.Q.value = q || 0.8;
+      const g = c.createGain(); g.gain.value = vol || 0.15;
+      src.connect(f); f.connect(g); g.connect(master); src.start(t0);
+    }catch(e){}
+  }
+  function unlock(){
+    const c = ensure(); if(!c) return;
+    if(META.sound && !rain){
+      try{
+        const len = Math.floor(c.sampleRate * 2), buf = c.createBuffer(1, len, c.sampleRate), d = buf.getChannelData(0);
+        for(let i=0;i<len;i++) d[i] = Math.random()*2 - 1;
+        const src = c.createBufferSource(); src.buffer = buf; src.loop = true;
+        const f = c.createBiquadFilter(); f.type = 'lowpass'; f.frequency.value = 700; f.Q.value = 0.4;
+        const g = c.createGain(); g.gain.value = 0.028;
+        src.connect(f); f.connect(g); g.connect(master); src.start();
+        rain = { src, f, g };
+      }catch(e){}
+    }
+  }
+  function setEnabled(on){
+    if(on){ ensure(); if(master) master.gain.value = 1; unlock(); }
+    else if(master){ master.gain.value = 0; }
+  }
+  return {
+    unlock, setEnabled,
+    tick(){ tone(1250, 0.04, 'triangle', 0.025); },
+    dice(){ noise(0.16, 0.22, 2600, 0, 2); noise(0.11, 0.16, 2000, 0.11, 2); },
+    good(){ tone(660, 0.18, 'sine', 0.06); tone(880, 0.24, 'sine', 0.06, 0.11); },
+    bad(){ tone(220, 0.3, 'sine', 0.08, 0, 110); },
+    hit(){ noise(0.12, 0.3, 900, 0, 1); tone(110, 0.16, 'sine', 0.09, 0, 60); },
+    crit(){ noise(0.14, 0.34, 1300, 0, 1); tone(880, 0.3, 'triangle', 0.05, 0.03); },
+    hurt(){ noise(0.18, 0.28, 420, 0, 1); tone(82, 0.3, 'sawtooth', 0.045, 0, 55); },
+    heal(){ tone(520, 0.14, 'sine', 0.045); tone(660, 0.14, 'sine', 0.045, 0.09); tone(784, 0.24, 'sine', 0.045, 0.18); },
+    gong(){ tone(110, 1.8, 'sine', 0.11); tone(164.8, 1.5, 'sine', 0.055, 0.02); tone(220, 1.2, 'sine', 0.04, 0.04); },
+  };
+})();
+
+function buzz(ms){
+  if(!META.vibrate) return;
+  try{ if(navigator.vibrate) navigator.vibrate(ms); }catch(e){}
 }
 
+let _toastT = null;
+function toast(msg){
+  let el = document.getElementById('toast');
+  if(!el){ el = document.createElement('div'); el.id = 'toast'; el.className = 'toast'; document.body.appendChild(el); }
+  el.textContent = msg;
+  requestAnimationFrame(()=>{ el.classList.add('show'); });
+  clearTimeout(_toastT);
+  _toastT = setTimeout(()=>{ el.classList.remove('show'); }, 2400);
+}
+
+/* ---------- 规则小工具 ---------- */
+function rng(sides){ return Math.floor(Math.random() * sides) + 1; }
+function rollExpr(expr){
+  const m = String(expr).replace(/\s+/g,'').match(/^(\d+)d(\d+)([+-]\d+)?$/);
+  if(!m) return { parts:[0], total:0 };
+  const n = +m[1], d = +m[2], mod = m[3] ? +m[3] : 0;
+  const parts = []; let total = mod;
+  for(let i=0;i<n;i++){ const r = rng(d); parts.push(r); total += r; }
+  return { parts, total };
+}
 function bonusOf(skill){
   const ch = CHARS[S.charId];
-  return (ch.skills[skill] !== undefined) ? ch.skills[skill] : 0;
+  return (ch.skills && ch.skills[skill] !== undefined) ? ch.skills[skill] : 0;
 }
 
+/* ---------- 本局状态 ---------- */
+let S = null;
+function newState(charId){
+  const c = CHARS[charId];
+  return {
+    charId, screen:'play', sceneId:'arrival', hp:c.hp, maxHp:c.hp, ac:c.ac,
+    inv:{ lamp:false, contract:false, herb:1 },
+    flags:{}, stats:{ rolls:0, ok:0 },
+    poll:0, deduceCorrect:0, deduceScore:0,
+    combat:null, ending:null, newEnding:false, hagWeak:false,
+  };
+}
 function save(){
   try{
-    if(S) localStorage.setItem(SAVE_KEY, JSON.stringify(S));
+    if(!S) return;
+    const copy = JSON.parse(JSON.stringify(S));
+    copy.log = (S.log || []).slice(-30);
+    localStorage.setItem(SAVE_KEY, JSON.stringify(copy));
   }catch(e){}
 }
 function loadSave(){
   try{
-    const raw = localStorage.getItem(SAVE_KEY);
-    if(!raw) return null;
-    const o = JSON.parse(raw);
-    if(o && o.charId && CHARS[o.charId]) return o;
+    const d = JSON.parse(localStorage.getItem(SAVE_KEY) || 'null');
+    if(d && d.charId && CHARS[d.charId] && d.screen){ d.combat = null; return d; }
   }catch(e){}
   return null;
 }
 function clearSave(){ try{ localStorage.removeItem(SAVE_KEY); }catch(e){} }
 
-function newState(charId){
-  const c = CHARS[charId];
-  return {
-    screen:'play', charId, hp:c.hp, maxHp:c.hp, ac:c.ac,
-    inv:{ lamp:false, contract:false, herb:1 },
-    flags:{}, scene:'arrival', combat:null, ending:null, hagWeak:false,
-    stats:{ rolls:0, ok:0 }, started:Date.now()
-  };
+function addClue(k){
+  if(!S || !CLUES[k] || S.flags[k]) return;
+  S.flags[k] = 1;
+  toast('记入手记 · ' + CLUES[k].t);
+}
+function clueCount(){
+  if(!S) return 0;
+  let n = 0;
+  for(const k in CLUES) if(S.flags[k]) n++;
+  if(S.inv.lamp) n++;
+  if(S.inv.contract) n++;
+  return n;
 }
 
-function openOverlay(html){ ov().innerHTML = html; ov().classList.remove('hidden'); }
-function closeOverlay(){ ov().classList.add('hidden'); ov().innerHTML=''; }
-
-/* ================= 骰子弹层 ================= */
-function showCheck(d, cb){
-  const verdict = d.success ? (d.crit ? '大成功！' : '成功') : (d.fumble ? '大失败……' : '失败');
-  const sign = d.bonus >= 0 ? '+' : '−';
-  openOverlay(`<div class="modal" style="text-align:center">
-    <div style="font-size:12px;letter-spacing:.2em;color:#b08a5f">${d.label}</div>
-    <div class="dnum">${d.r}</div>
-    <div class="dform">d20 ${sign} ${Math.abs(d.bonus)} = <b>${d.total}</b>　·　DC ${d.dc}</div>
-    <div class="dres ${d.success?'ok':'no'}">${verdict}</div>
-    <button class="close" data-act="ov-ok">继续</button>
-  </div>`);
-  window.__ovcb = cb;
+/* ---------- 心蚀（心灵污染）· 模因 · 推理 ---------- */
+function pollAdd(n, why){
+  if(!S) return;
+  const before = (S.poll || 0);
+  S.poll = Math.min(6, before + n);
+  if(S.poll !== before){
+    toast(`心蚀 +${S.poll - before}（${S.poll}/6）` + (why ? ' · ' + why : ''));
+    buzz(25);
+  }
 }
-
-function rollCheck(o){
-  const r = rng(20);
-  const total = r + o.bonus;
-  const crit = r === 20, fumble = r === 1;
-  const success = crit || (!fumble && total >= o.dc);
-  S.stats.rolls++; if(success) S.stats.ok++;
-  showCheck({ label:o.label, r, bonus:o.bonus, total, dc:o.dc, success, crit, fumble }, () => {
-    if(success) o.ok(); else o.fail();
-  });
+function pollMod(){ return (S && (S.poll || 0) >= 3) ? -1 : 0; }
+function maybeMeme(){
+  if(S && !S.flags.meme && (S.flags.mural || S.flags.stele)){
+    S.flags.meme = 1;
+    toast('染上模因 · 渡灯纹');
+  }
+}
+function finishDeduce(){
+  S.flags.deduceDone = 1;
+  S.deduceScore = S.deduceCorrect || 0;
+  if(S.deduceScore >= 3) addClue('deduced');
+  go('deduce_res');
 }
 
 /* ================= 场景文本 ================= */
@@ -253,19 +434,26 @@ const SCENES = {
 大堂角落还坐着几个人：一个把小女孩护在身后的摆渡人，一个擦着河灯的哑巴伙计，还有一个喝得满脸通红的货郎。`,
     choices(){
       const a = [];
-      if(!S.flags.liuniang) a.push({ t:'向柳娘打听这里的规矩', hint:'交谈', fn:()=>{ S.flags.liuniang = 1; go('liuniang'); } });
+      if(!S.flags.liuniang) a.push({ t:'向柳娘打听这里的规矩', hint:'交谈', fn:()=>{ addClue('liuniang'); go('liuniang'); } });
       if(!S.flags.hall) a.push({ t:'环视大堂，看看店里都有谁', hint:'感知（察觉）DC 12', fn:()=>rollCheck({
         label:'感知（察觉）', bonus:bonusOf('察觉'), dc:12,
-        ok:()=>{ S.flags.hall = 1; go('r_hall_ok'); },
+        ok:()=>{ addClue('hall'); go('r_hall_ok'); },
         fail:()=>go('r_hall_no')
       })});
       if(!S.flags.book) a.push({ t:'趁柳娘不备，翻一翻柜台后的账本', hint:'智力（调查）DC 13', fn:()=>rollCheck({
         label:'智力（调查）', bonus:bonusOf('调查'), dc:13,
-        ok:()=>{ S.flags.book = 1; go('r_book_ok'); },
+        ok:()=>{ addClue('book'); go('r_book_ok'); },
         fail:()=>go('r_book_no')
       })});
       if(!S.flags.chen) a.push({ t:'和角落里那位摆渡人搭话', hint:'交谈', fn:()=>go('laochen') });
-      if(!S.flags.zhou) a.push({ t:'请货郎周九喝一碗酒', hint:'花一把铜钱', fn:()=>{ S.flags.zhou = 1; go('r_zhou'); } });
+      if(!S.flags.zhou) a.push({ t:'请货郎周九喝一碗酒', hint:'花一把铜钱', fn:()=>{ addClue('zhou'); go('r_zhou'); } });
+      if(!S.flags.agui) a.push({ t:'凑到哑巴伙计阿灰身边，看他手里的河灯', hint:'观察', fn:()=>go('r_agui') });
+      a.push({ t:'走到门边，看看外面的河面', hint:'感知（察觉）DC 12', fn:()=>rollCheck({
+        label:'感知（察觉）', bonus:bonusOf('察觉'), dc:12,
+        ok:()=>{ addClue('riverGlow'); go('r_harbor_ok'); },
+        fail:()=>go('r_harbor_no')
+      })});
+      if(S.flags.book && !S.flags.liuTruth && !S.flags.liuFail) a.push({ t:'把《渡灯簿》摊到柳娘面前', hint:'摊牌 · 游说 DC 14', fn:()=>go('r_confront') });
       a.push({ t:'不再多问，回房等亥时', hint:'推进剧情 ▸', fn:()=>go('event') });
       return a;
     }
@@ -284,7 +472,7 @@ const SCENES = {
       const a = [];
       if(!S.flags.liuOdd) a.push({ t:'盯着她，判断她有没有说实话', hint:'感知（洞悉）DC 14', fn:()=>rollCheck({
         label:'感知（洞悉）', bonus:bonusOf('洞悉'), dc:14,
-        ok:()=>{ S.flags.liuOdd = 1; go('r_liu_ok'); },
+        ok:()=>{ addClue('liuOdd'); go('r_liu_ok'); },
         fail:()=>go('r_liu_no')
       })});
       a.push({ t:'回到大堂', fn:()=>go('arrival') });
@@ -341,6 +529,58 @@ const SCENES = {
     choices:()=>[{ t:'回到大堂', fn:()=>go('arrival') }]
   },
 
+  r_agui: {
+    ch:'第一幕 · 雨夜投宿',
+    text:()=>`你凑到阿灰身边。他正用袖子拼命擦着一盏青铜河灯——灯芯明明是湿的，却怎么也擦不干。
+
+见你过来，阿灰抬起头，先指了指后院，又指了指门外的大河，然后用力摇了摇头。他张了张嘴，发不出一点声音，急得眼圈都红了。`,
+    choices:()=>[{ t:'回到大堂', fn:()=>{ addClue('agui'); go('arrival'); } }]
+  },
+
+  r_harbor_ok: {
+    ch:'第一幕 · 雨夜投宿',
+    text:()=>`你推开一条门缝。雨幕里，渡口黑得像墨。
+
+你眯起眼睛——河心有一点绿光，一明一灭，像有人在水底提着一盏灯。`,
+    choices:()=>[{ t:'回到大堂', fn:()=>go('arrival') }]
+  },
+  r_harbor_no: {
+    ch:'第一幕 · 雨夜投宿',
+    text:()=>`雨太大了，河面黑漆漆的一片，什么也看不清。`,
+    choices:()=>[{ t:'回到大堂', fn:()=>go('arrival') }]
+  },
+
+  r_confront: {
+    ch:'第一幕 · 雨夜投宿',
+    text:()=>`你把账本翻到写着「柳素」的那一页，推到柳娘面前。
+
+她擦碗的手停住了，很久，才轻轻开口：「……你想问什么？」`,
+    choices:()=>[
+      { t:'看着她的眼睛：「今晚，怎么才能救下小满？」', hint:'魅力（游说）DC 14', fn:()=>rollCheck({
+        label:'魅力（游说）', bonus:bonusOf('游说'), dc:14,
+        ok:()=>{ addClue('liuTruth'); go('r_truth_ok'); },
+        fail:()=>{ S.flags.liuFail = 1; go('r_truth_no'); }
+      })},
+      { t:'把账本收回来，什么也不问', fn:()=>go('arrival') }
+    ]
+  },
+  r_truth_ok: {
+    ch:'第一幕 · 雨夜投宿',
+    text:()=>`柳娘盯着那一页看了很久。
+
+「三十年前，这店是我用名字换来的。」她的声音低得几乎听不见，「若你今晚非去不可——供桌下面的暗格里，有盏灯。记住，要灭的是灯，不是人。」
+
+说完，她把账本轻轻合上，转身进了后厨。`,
+    choices:()=>[{ t:'回到大堂', fn:()=>go('arrival') }]
+  },
+  r_truth_no: {
+    ch:'第一幕 · 雨夜投宿',
+    text:()=>`柳娘把账本合上，推了回来：「……有些事，知道得越少越好。」
+
+她背过身去，再不肯说一个字。`,
+    choices:()=>[{ t:'回到大堂', fn:()=>go('arrival') }]
+  },
+
   laochen: {
     ch:'第一幕 · 雨夜投宿',
     text:()=>`你走过去坐下。摆渡人老陈干笑了一声：「这是我闺女，小满。」
@@ -352,12 +592,12 @@ const SCENES = {
       const a = [];
       if(!S.flags.chen) a.push({ t:'旁敲侧击，问问他到底在怕什么', hint:'感知（洞悉）DC 12', fn:()=>rollCheck({
         label:'感知（洞悉）', bonus:bonusOf('洞悉'), dc:12,
-        ok:()=>{ S.flags.chen = 1; go('r_chen_ok'); },
+        ok:()=>{ addClue('chen'); go('r_chen_ok'); },
         fail:()=>go('r_chen_no')
       })});
       if(!S.flags.chen) a.push({ t:'直说：把你知道的都告诉我，也许我能帮忙', hint:'魅力（游说）DC 13', fn:()=>rollCheck({
         label:'魅力（游说）', bonus:bonusOf('游说'), dc:13,
-        ok:()=>{ S.flags.chen = 1; go('r_chen_talk_ok'); },
+        ok:()=>{ addClue('chen'); go('r_chen_talk_ok'); },
         fail:()=>go('r_chen_talk_no')
       })});
       a.push({ t:'回到大堂', fn:()=>go('arrival') });
@@ -410,7 +650,7 @@ const SCENES = {
   },
 
   yard: {
-    ch:'第二幕 · 后院纸人',
+    ch:'第二幕 · 后院纸人', whisper:true,
     text:()=>`后院没有灯。雨丝里，密密麻麻晾着上百个纸人——白脸描红，手腕上各系一根红绳。
 
 风一吹，纸人齐齐晃了一下，像在点头。
@@ -420,7 +660,7 @@ const SCENES = {
       const a = [];
       if(!S.flags.rope2) a.push({ t:'先别动，仔细看看这些纸人', hint:'感知（察觉）DC 12', fn:()=>rollCheck({
         label:'感知（察觉）', bonus:bonusOf('察觉'), dc:12,
-        ok:()=>{ S.flags.rope2 = 1; go('r_rope_ok'); },
+        ok:()=>{ addClue('rope2'); go('r_rope_ok'); },
         fail:()=>go('r_rope_no')
       })});
       a.push({ t:'掀翻油灯，把火扔向纸人', hint:'敏捷（巧手）DC 12', fn:()=>rollCheck({
@@ -428,7 +668,20 @@ const SCENES = {
         ok:()=>go('r_burn_ok'),
         fail:()=>go('r_burn_no')
       })});
-      a.push({ t:'去井边看一眼', hint:'……你确定？', fn:()=>go('r_well') });
+      if(S.charId === 'baiyan') a.push({ t:'（白砚）远远一记火焰箭，引燃纸人', hint:'法术 · 无需检定 · 纸人怕火', fn:()=>go('r_burn_ok') });
+      if(S.charId === 'xuanzhen') a.push({ t:'（玄真）低声诵经，超度这些纸人', hint:'感知（宗教）DC 13 · 成功则免战', fn:()=>rollCheck({
+        label:'感知（宗教）', bonus:bonusOf('宗教'), dc:13,
+        ok:()=>go('r_chant_ok'), fail:()=>go('r_chant_no')
+      })});
+      if(S.charId === 'suque') a.push({ t:'（苏雀）贴着墙根，从纸人之间溜过去', hint:'敏捷（隐匿）DC 13 · 成功则免战', fn:()=>rollCheck({
+        label:'敏捷（隐匿）', bonus:bonusOf('隐匿'), dc:13,
+        ok:()=>go('r_sneak_ok'), fail:()=>go('r_sneak_no')
+      })});
+      if(S.charId === 'shen') a.push({ t:'（沈青）横眉厉喝，喝退这群纸人', hint:'魅力（威吓）DC 13 · 成功则免战', fn:()=>rollCheck({
+        label:'魅力（威吓）', bonus:bonusOf('威吓'), dc:13,
+        ok:()=>go('r_intim_ok'), fail:()=>go('r_intim_no')
+      })});
+      a.push({ t:'去井边看一眼', hint:'……你确定？（心蚀 +1）', fn:()=>{ pollAdd(1, '井里的东西'); go('r_well'); } });
       a.push({ t:'硬着头皮穿过院子', hint:'进入战斗 ▸', fn:()=>startCombat('paper') });
       return a;
     }
@@ -457,6 +710,42 @@ const SCENES = {
     text:()=>`火折子被雨打湿了。纸人齐齐转过头来——它们的脸，正对着你。`,
     choices:()=>[{ t:'握紧武器，迎战', fn:()=>startCombat('paper') }]
   },
+  r_chant_ok: {
+    ch:'第二幕 · 后院纸人',
+    text:()=>`你合掌诵起往生咒。纸人们的头慢慢垂了下去，脸上画出来的笑一点点褪了色。
+
+雨声里，它们的纸角软下去，伏在地上，再也不动了——它们不过是被人放出来挡路的东西。`,
+    choices:()=>[{ t:'穿过院子，推开后门', fn:()=>go('path') }]
+  },
+  r_chant_no: {
+    ch:'第二幕 · 后院纸人',
+    text:()=>`你的经声被风雨撕得零零碎碎。纸人们齐齐抬起了头——`,
+    choices:()=>[{ t:'握紧武器，迎战', fn:()=>startCombat('paper') }]
+  },
+  r_sneak_ok: {
+    ch:'第二幕 · 后院纸人',
+    text:()=>`你贴着墙根的阴影滑过去，脚不沾地，一口气也没喘。
+
+纸人们晃来晃去，始终没有看向你。`,
+    choices:()=>[{ t:'穿过院子，推开后门', fn:()=>go('path') }]
+  },
+  r_sneak_no: {
+    ch:'第二幕 · 后院纸人',
+    text:()=>`脚下一滑，踩碎了一片瓦。纸人齐齐转过头来——`,
+    choices:()=>[{ t:'握紧武器，迎战', fn:()=>startCombat('paper') }]
+  },
+  r_intim_ok: {
+    ch:'第二幕 · 后院纸人',
+    text:()=>`「滚开！」你这一嗓子压过了雨声。
+
+纸人愣了一瞬，齐刷刷弯下腰去，像被镇住了一样，慢慢缩回了竹架底下。`,
+    choices:()=>[{ t:'穿过院子，推开后门', fn:()=>go('path') }]
+  },
+  r_intim_no: {
+    ch:'第二幕 · 后院纸人',
+    text:()=>`你的喝声散在风里。纸人们咧开画上去的嘴，朝你围了过来——`,
+    choices:()=>[{ t:'握紧武器，迎战', fn:()=>startCombat('paper') }]
+  },
   r_well: {
     ch:'第二幕 · 后院纸人',
     text:()=>`你探头往井里看——井水里映出的不是你，是一张涂着白粉的纸脸，正咧着嘴朝你笑。
@@ -466,7 +755,7 @@ const SCENES = {
   },
 
   path: {
-    ch:'第二幕 · 芦苇荡',
+    ch:'第二幕 · 芦苇荡', whisper:true,
     text:()=>`纸人化了满地碎纸。你顺着湿脚印推开院后的小门。
 
 芦苇荡深处，隐隐透出一点绿光。`,
@@ -474,7 +763,7 @@ const SCENES = {
   },
 
   temple: {
-    ch:'第二幕 · 旧河神庙',
+    ch:'第二幕 · 旧河神庙', whisper:true,
     text:()=>`芦苇荡尽头，是一座塌了半边的旧河神庙。
 
 墙上壁画还算清楚：一群人抬着纸船，船上端坐一位戴红盖头的女子，船头悬一盏青色河灯。
@@ -486,21 +775,53 @@ const SCENES = {
       const a = [];
       if(!S.flags.mural) a.push({ t:'查看墙上的壁画', hint:'智力（宗教）DC 10', fn:()=>rollCheck({
         label:'智力（宗教）', bonus:bonusOf('宗教'), dc:10,
-        ok:()=>{ S.flags.mural = 1; go('r_mural_ok'); },
+        ok:()=>{ addClue('mural'); go('r_mural_ok'); },
         fail:()=>go('r_mural_no')
       })});
       if(!S.flags.stele) a.push({ t:'擦拭并辨认那块石碑', hint:'智力（历史）DC 12', fn:()=>rollCheck({
         label:'智力（历史）', bonus:bonusOf('历史'), dc:12,
-        ok:()=>{ S.flags.stele = 1; go('r_stele_ok'); },
+        ok:()=>{ addClue('stele'); go('r_stele_ok'); },
         fail:()=>go('r_stele_no')
       })});
-      if(!S.inv.lamp) a.push({ t:'搜索供桌下的暗格', hint:'智力（调查）DC 14', fn:()=>rollCheck({
-        label:'智力（调查）', bonus:bonusOf('调查'), dc:14,
+      if(S.charId === 'xuanzhen' && !S.flags.blessing) a.push({ t:'（玄真）在河神像前敬一炷香', hint:'感知（宗教）DC 12 · 成功回复 1d8+3', fn:()=>rollCheck({
+        label:'感知（宗教）', bonus:bonusOf('宗教'), dc:12,
+        ok:()=>{ addClue('blessing'); const r = rollExpr('1d8+3'); S.hp = Math.min(S.maxHp, S.hp + r.total); S.lastBless = r.total; go('r_bless_ok'); },
+        fail:()=>go('r_bless_no')
+      })});
+      if(!S.inv.lamp) a.push({ t:'搜索供桌下的暗格', hint:'智力（调查）DC 14' + (S.flags.liuTruth ? ' · 柳娘指过路：优势' : ''), fn:()=>rollCheck({
+        label:'智力（调查）', bonus:bonusOf('调查'), dc:14, adv:!!S.flags.liuTruth,
         ok:()=>{ S.inv.lamp = true; S.inv.contract = true; go('r_search_ok'); },
         fail:()=>go('r_search_no')
       })});
+      if(!S.inv.lamp && S.charId === 'suque') a.push({ t:'（苏雀）用盗贼工具撬开暗格的机括', hint:'敏捷（巧手）DC 13', fn:()=>rollCheck({
+        label:'敏捷（巧手）', bonus:bonusOf('巧手'), dc:13,
+        ok:()=>{ S.inv.lamp = true; S.inv.contract = true; go('r_search_ok'); },
+        fail:()=>go('r_search_no')
+      })});
+      if(!S.inv.lamp && S.charId === 'shen') a.push({ t:'（沈青）用蛮力砸开暗格', hint:'力量（运动）DC 14', fn:()=>rollCheck({
+        label:'力量（运动）', bonus:bonusOf('运动'), dc:14,
+        ok:()=>{ S.inv.lamp = true; S.inv.contract = true; go('r_search_ok'); },
+        fail:()=>go('r_search_no')
+      })});
+      if(!S.inv.lamp && S.charId === 'baiyan') a.push({ t:'（白砚）以奥术感知暗格里的灵光', hint:'智力（宗教）DC 12', fn:()=>rollCheck({
+        label:'智力（宗教）', bonus:bonusOf('宗教'), dc:12,
+        ok:()=>{ S.inv.lamp = true; S.inv.contract = true; go('r_search_ok'); },
+        fail:()=>go('r_search_no')
+      })});
+      if(S.flags.mural && !S.flags.abyss) a.push({ t:'盯着壁画末尾那片没画完的空白', hint:'心蚀 +1 · 得到真相', fn:()=>{ S.flags.abyss = 1; addClue('abyss'); pollAdd(1, '空白里的东西'); go('r_abyss'); } });
+      if(S.flags.meme && !S.flags.memeDeep) a.push({ t:'（你没忍住）在心里把那半句默念完：「灯在约在——」', hint:'模因 · 心蚀 +1 · 也许能看见什么', fn:()=>{ S.flags.memeDeep = 1; S.flags.memeFrom = 'temple'; addClue('memeDeep'); pollAdd(1, '渡灯纹'); go('r_meme'); } });
+      if(!S.flags.rest) a.push({ t:'在神龛前歇脚（短休）', hint:'消耗 2 粒生命骰：回复 2d8 + 2×体质', fn:()=>{
+        const con = CHARS[S.charId].mods['体'];
+        const r = rollExpr('2d8+' + (2*con));
+        const before = S.hp;
+        S.hp = Math.min(S.maxHp, S.hp + Math.max(0, r.total));
+        S.flags.rest = 1;
+        S.lastRest = { total:r.total, parts:r.parts, con, before, after:S.hp };
+        go('r_rest');
+      }});
       if(!S.flags.kid) a.push({ t:'查看神龛后的小满', hint:'交谈', fn:()=>go('r_kid') });
-      a.push({ t:'背起小满，赶回渡口', hint:'进入第三幕 ▸', fn:()=>{ S.flags.kid = 1; go('river'); } });
+      const left = (S.flags.mural?0:1) + (S.flags.stele?0:1) + (S.inv.lamp?0:1) + (S.flags.kid?0:1);
+      a.push({ t:'背起小满，赶回渡口', hint: left > 0 ? `进入第三幕 ▸（庙里还有 ${left} 处没看过）` : '进入第三幕 ▸', fn:()=>go('river') });
       return a;
     }
   },
@@ -509,7 +830,7 @@ const SCENES = {
     text:()=>`壁画分三段：求雨、选女、渡灯。
 
 最末一段画的是：一盏青灯立在船头，岸上的人齐齐跪下。旁边有行小字：「十年一渡，灯灭人安。」`,
-    choices:()=>[{ t:'回到神龛前', fn:()=>go('temple') }]
+    choices:()=>[{ t:'回到神龛前', fn:()=>{ maybeMeme(); go('temple'); } }]
   },
   r_mural_no: {
     ch:'第二幕 · 旧河神庙',
@@ -523,12 +844,33 @@ const SCENES = {
 「柳氏以魂燃灯，保渡口十年太平。灯在约在，灯灭约毁。」
 
 ——灯，不只是灯。它还是一纸契约。`,
-    choices:()=>[{ t:'回到神龛前', fn:()=>go('temple') }]
+    choices:()=>[{ t:'回到神龛前', fn:()=>{ maybeMeme(); go('temple'); } }]
   },
   r_stele_no: {
     ch:'第二幕 · 旧河神庙',
     text:()=>`石碑上的字大半被青苔盖住了。`,
     choices:()=>[{ t:'回到神龛前', fn:()=>go('temple') }]
+  },
+  r_bless_ok: {
+    ch:'第二幕 · 旧河神庙',
+    text:()=>`你点燃三炷香，插进香炉。香灰没有散，直直地立着，落下的那一截，像是有人伸手接住了。
+
+身上一暖，伤口也不那么疼了。
+
+◎ 回复了 ${S.lastBless || 0} 点生命。`,
+    choices:()=>[{ t:'回到神龛前', fn:()=>go('temple') }]
+  },
+  r_bless_no: {
+    ch:'第二幕 · 旧河神庙',
+    text:()=>`香刚点着就被漏进来的风吹灭了。神像垂着眼，没有应你。`,
+    choices:()=>[{ t:'回到神龛前', fn:()=>go('temple') }]
+  },
+  r_rest: {
+    ch:'第二幕 · 旧河神庙',
+    text:()=>`你在神龛前坐下，就着供桌上的冷灰烤了烤手，把干粮掰了一半咽下去。雨声仿佛小了些。
+
+你花掉 2 粒生命骰（${S.lastRest.parts.join(' + ')} + 体质 ${2*S.lastRest.con}），回复了 ${S.lastRest.after - S.lastRest.before} 点生命（HP ${S.lastRest.after}/${S.maxHp}）。`,
+    choices:()=>[{ t:'起身，回到神龛前', fn:()=>go('temple') }]
   },
   r_search_ok: {
     ch:'第二幕 · 旧河神庙',
@@ -536,8 +878,10 @@ const SCENES = {
 
 灯底还压着一张发黄的契书，落款处是柳素的指印。
 
+你盯着灯芯上那缕人发看了几秒——它好像……动了一下。
+
 ◎ 获得：命灯、契书`,
-    choices:()=>[{ t:'收起两样东西，回到神龛前', fn:()=>go('temple') }]
+    choices:()=>[{ t:'收起两样东西，回到神龛前', fn:()=>{ if(!S.flags.lampPoll){ S.flags.lampPoll = 1; pollAdd(1, '命灯的火'); } go('temple'); } }]
   },
   r_search_no: {
     ch:'第二幕 · 旧河神庙',
@@ -549,11 +893,11 @@ const SCENES = {
     text:()=>`你轻轻摇醒小满。她揉揉眼睛，迷迷糊糊地说：「一个婆婆带我来的……她说今晚要送我过河。」
 
 她攥住你的衣袖：「带我回家好不好？」`,
-    choices:()=>[{ t:'回到神龛前', fn:()=>go('temple') }]
+    choices:()=>[{ t:'回到神龛前', fn:()=>{ addClue('kid'); go('temple'); } }]
   },
 
   river: {
-    ch:'第三幕 · 子时渡灯',
+    ch:'第三幕 · 子时渡灯', whisper:true,
     text:()=>`子时。
 
 河面上的雾像一堵墙。一只纸船自己漂到岸边，船头悬着一盏青灯。
@@ -563,7 +907,9 @@ const SCENES = {
 「把那个丫头留下。」她抬起浑浊的眼，「你们走。」`,
     choices(){
       const a = [];
-      a.push({ t:'「你是什么东西？柳娘和你做了什么交易？」', hint:'追问', fn:()=>go('hag_talk') });
+      if(!S.flags.deduceDone) a.push({ t:'（整理线索）把这一夜想明白', hint:'推理 · 四问 · 答对题数＝终战看破「雾隐」的次数', fn:()=>{ S.deduceCorrect = 0; go('deduce_1'); } });
+      if(S.flags.meme && !S.flags.memeDeep) a.push({ t:'（你没忍住）在心里把那半句默念完：「灯在约在——」', hint:'模因 · 心蚀 +1 · 也许能看见什么', fn:()=>{ S.flags.memeDeep = 1; S.flags.memeFrom = 'river'; addClue('memeDeep'); pollAdd(1, '渡灯纹'); go('r_meme'); } });
+      a.push({ t:'「你是什么东西？柳娘和你做了什么交易？」', hint:'追问', fn:()=>{ addClue('hagTalk'); go('hag_talk'); } });
       a.push({ t:'「我替她上灯。」', hint:'写下自己的名字', fn:()=>ending('sacrifice') });
       if(S.inv.lamp) a.push({ t:'立刻吹灭命灯！', hint:'敏捷（巧手）DC 15', fn:()=>rollCheck({
         label:'敏捷（巧手）', bonus:bonusOf('巧手'), dc:15,
@@ -571,7 +917,8 @@ const SCENES = {
         fail:()=>go('r_lamp_no')
       })});
       if(S.inv.contract) a.push({ t:'撕毁手中的契书！', hint:'立刻了结', fn:()=>ending('contract') });
-      a.push({ t:'「休想！」拔出武器', hint:'进入战斗 ▸', fn:()=>startCombat('hag') });
+      a.push({ t:'「休想！」拔出武器', hint:'进入战斗 ▸' + (S.flags.agui ? ' · 阿灰会来帮手' : ''), fn:()=>startCombat('hag') });
+      if((S.poll || 0) >= 6) a.push({ t:'（心蚀已满）……你听见河在叫你的名字。', hint:'走向河心', fn:()=>ending('hollow') });
       a.push({ t:'转身逃进雨里', hint:'逃跑', fn:()=>ending('flee') });
       return a;
     }
@@ -583,6 +930,20 @@ const SCENES = {
 「三十年前，是她自己愿意的。柳素的名字上了灯，我留了她一命，让她替我守着这间客栈，十年点一盏灯。」
 
 她朝小满努了努嘴：「今年该她了。『灯灭人安』这四个字，可是你们人自己刻上去的。」`,
+    choices(){
+      const a = [];
+      if(!S.inv.lamp && (S.flags.stele || S.flags.mural || S.flags.liuTruth)) a.push({ t:'「灯在约在，灯灭约毁。」——你靠的是那盏灯吧？', hint:'试探', fn:()=>{ addClue('hagLamp'); go('hag_talk2'); } });
+      a.push({ t:'回到岸边', fn:()=>go('river') });
+      return a;
+    }
+  },
+  hag_talk2: {
+    ch:'第三幕 · 子时渡灯',
+    text:()=>`岑婆脸上的笑一下子僵住了。
+
+「……你知道了又怎样？」她的声音尖了起来，随即又压下去，「凡人碰不到那盏灯的。」
+
+话一出口，她自己先闭了嘴。可你已经听明白了——灯，就在河神庙里。`,
     choices:()=>[{ t:'回到岸边', fn:()=>go('river') }]
   },
   r_lamp_ok: {
@@ -602,6 +963,82 @@ const SCENES = {
 
 岑婆的利爪已经抓了过来——`,
     choices:()=>[{ t:'迎战', hint:'进入战斗 ▸', fn:()=>startCombat('hag') }]
+  },
+
+  r_abyss: {
+    ch:'第二幕 · 旧河神庙',
+    text:()=>`你盯着那片空白看。雨声退得很远。
+
+空白里不是没有画——是一团正在慢慢转身的、说不清形状的东西。它没有脸，可你知道它在看你。
+
+「河神」两个字从你脑子里掉了下去。你明白了：这片水底从来没有神，只有一样比神老得多的东西，它饿了，而「渡灯」是喂它的法子。
+
+你猛地回神，鼻血流到了下巴上。`,
+    choices:()=>[{ t:'抹掉鼻血，回到神龛前', fn:()=>go('temple') }]
+  },
+
+  r_meme: {
+    ch:'幕间 · 灯在约在',
+    text:()=>`你在心里默念：「灯在约在，灯灭约毁。」
+
+一瞬间，墙上的画、纸人手腕上的红绳、阿灰手里那盏擦不干的河灯——全都连成了一条线。
+
+你"看见"了：每一盏河灯里，都住着一个名字。灯，就是名字。
+
+这不是知识。这是把你和它拴在一起的那根绳。`,
+    choices:()=>[{ t:'深吸一口气，回到原处', fn:()=>go(S.flags.memeFrom || 'temple') }]
+  },
+
+  /* ---- 阿加莎式推理：四问 ---- */
+  deduce_1: {
+    ch:'第三幕 · 子时之前 · 推理',
+    text:()=>`雨敲着渡口的木桩。你把手记里的线索在心里一样一样摆开。
+
+第一问：「柳娘」与「柳素」，到底是什么关系？`,
+    choices:()=>[
+      { t:'母女——柳娘是母亲，柳素是女儿', fn:()=>go('deduce_2') },
+      { t:'同一个人——三十年前被「渡」走的柳素，从来没有死', fn:()=>{ S.deduceCorrect = (S.deduceCorrect||0) + 1; go('deduce_2'); } },
+      { t:'毫无关系，只是重名', fn:()=>go('deduce_2') }
+    ]
+  },
+  deduce_2: {
+    ch:'第三幕 · 子时之前 · 推理',
+    text:()=>`第二问：岑婆靠什么才得不死之身？`,
+    choices:()=>[
+      { t:'那张发黄的契书', fn:()=>go('deduce_3') },
+      { t:'供桌暗格里的命灯', fn:()=>{ S.deduceCorrect = (S.deduceCorrect||0) + 1; go('deduce_3'); } },
+      { t:'河神的香火供奉', fn:()=>go('deduce_3') }
+    ]
+  },
+  deduce_3: {
+    ch:'第三幕 · 子时之前 · 推理',
+    text:()=>`第三问：所谓「渡灯」，渡走的究竟是什么呢？`,
+    choices:()=>[
+      { t:'一个孩子的性命', fn:()=>go('deduce_4') },
+      { t:'一魂——一个人的名字', fn:()=>{ S.deduceCorrect = (S.deduceCorrect||0) + 1; go('deduce_4'); } },
+      { t:'渡口的金银与香火', fn:()=>go('deduce_4') }
+    ]
+  },
+  deduce_4: {
+    ch:'第三幕 · 子时之前 · 推理',
+    text:()=>`第四问：今晚小满被带走，是要她做什么？`,
+    choices:()=>[
+      { t:'给河神当新娘', fn:()=>finishDeduce() },
+      { t:'做下一盏灯——替柳素守店十年', fn:()=>{ S.deduceCorrect = (S.deduceCorrect||0) + 1; finishDeduce(); } },
+      { t:'只是一份祭品', fn:()=>finishDeduce() }
+    ]
+  },
+  deduce_res: {
+    ch:'第三幕 · 子时之前 · 推理',
+    text:()=>{
+      const n = S.deduceScore || 0;
+      return `你把四问的答案在心里过了一遍——答对了 ${n} 问。
+
+${n === 4 ? '四问全中。这一夜的每一根线头，都在你手里合上了。' : n >= 3 ? '大差不差。你已经看穿了她的把戏。' : n >= 1 ? '还差些火候。有些地方，你只能靠猜。' : '你越理越乱。也许有些事，本来就不该被想明白。'}
+
+◎ 终战开始时，你可以看破「雾隐」${n} 次：她化作水雾的那一回合，你看穿了她的藏身之处——雾隐失效，她照样要挨打，也照样轮到你出手。`;
+    },
+    choices:()=>[{ t:'回到渡口', fn:()=>go('river') }]
   }
 };
 
@@ -609,22 +1046,37 @@ const SCENES = {
 function trimLog(c){ if(c.log.length > 9) c.log = c.log.slice(-6); }
 
 function heal(n, tag){
+  const before = S.hp;
   S.hp = Math.min(S.maxHp, S.hp + n);
-  S.combat.log.push(`${tag}：回复 ${n} 点生命（HP ${S.hp}/${S.maxHp}）。`);
+  S.combat.log.push(`${tag}：回复 ${S.hp - before} 点生命（HP ${S.hp}/${S.maxHp}）。`);
   trimLog(S.combat);
+  SFX.heal();
 }
 
 function startCombat(kind){
   const res = { secondWind:1, surge:1, lv1:4, lv2:2, healWord:4, channel:1 };
   if(kind === 'paper'){
     S.combat = { kind:'paper', name:'纸人（两只）· 怕火', hp:30, max:30, ac:12, atk:4, dmg:'1d6+2', round:1,
-      actionUsed:false, bonusUsed:false, mist:false, shield:false, sneak:false, disengage:false, spirit:0, weak:false,
+      actionUsed:false, bonusUsed:false, mist:false, shield:false, sneak:false, disengage:false,
+      spirit:0, spiritHold:false, weak:false, ally:null, mistDodge:0,
       res, log:['纸人从竹架上直起身来——白脸上裂开了一道笑。它们怕火。'] };
   } else {
     const w = !!S.hagWeak;
+    const ally = S.flags.agui ? { name:'阿灰', hp:20, max:20, ac:13, atk:4, dmg:'1d6+2' } : null;
     S.combat = { kind:'hag', name:'岑婆', hp:w?26:50, max:w?26:50, ac:w?13:15, atk:w?4:5, dmg:w?'1d6+2':'2d6+3', round:1,
-      actionUsed:false, bonusUsed:false, mist:false, shield:false, sneak:false, disengage:false, spirit:0, weak:w,
+      actionUsed:false, bonusUsed:false, mist:false, shield:false, sneak:false, disengage:false,
+      spirit:0, spiritHold:false, weak:w, ally,
+      mistDodge: (S.flags.deduceDone ? (S.deduceScore || 0) : 0),
       res, log:[ w ? '岑婆的爪子干枯发黑——失去命灯庇护的她，气息弱了大半。' : '水雾骤然翻涌——岑婆露出绿黑色的利爪。' ] };
+    if(ally) S.combat.log.push('阿灰握着灯杆跟了上来，站在你身侧——他不会说话，只用力朝你点了点头。');
+    if(S.combat.mistDodge > 0) S.combat.log.push(`推理的回报：本场可看破「雾隐」${S.combat.mistDodge} 次。`);
+  }
+  if((S.poll || 0) >= 5){
+    const pd = rng(4);
+    S.hp = Math.max(1, S.hp - pd);
+    S.combat.log.push(`低语钻入你的脑子：「灯在，约在……」你受到 ${pd} 点心灵伤害（心蚀 ≥5）。`);
+    trimLog(S.combat);
+    SFX.hurt();
   }
   S.screen = 'play'; save(); render();
 }
@@ -638,9 +1090,14 @@ function winCombat(){
 }
 
 function ending(id){
+  if(!S) return;
   S.combat = null;
   S.ending = id;
   S.screen = 'ending';
+  const isNew = !META.endings[id];
+  if(isNew){ META.endings[id] = Date.now(); saveMeta(); }
+  S.newEnding = isNew;
+  SFX.gong();
   save(); render();
 }
 
@@ -653,9 +1110,10 @@ function basicAttack(opt){
   const r = mode === 'adv' ? Math.max(r1,r2) : mode === 'dis' ? Math.min(r1,r2) : r1;
   const critMin = opt.crit || 20;
   const isCrit = r >= critMin;
-  const total = r + opt.bonus;
+  const b2 = opt.bonus + pollMod();
+  const total = r + b2;
   const ac = c.ac;
-  let line = `${opt.name}：d20=${r}${mode==='adv'?'（优势）':mode==='dis'?'（劣势）':''} +${opt.bonus}=${total} vs AC ${ac}；`;
+  let line = `${opt.name}：d20=${r}${mode==='adv'?'（优势）':mode==='dis'?'（劣势）':''} ${b2>=0?'+':'−'}${Math.abs(b2)}=${total} vs AC ${ac}；`;
   if(isCrit || (r !== 1 && total >= ac)){
     let dmg = rollExpr(opt.dmg).total;
     if(isCrit){ dmg += rollExpr(opt.dmg).total; line += '暴击！'; }
@@ -663,6 +1121,8 @@ function basicAttack(opt){
     if(opt.fire && c.kind === 'paper'){ dmg *= 2; line += '纸人怕火，伤害翻倍！'; }
     line += `命中，造成 ${dmg} 点伤害。`;
     c.log.push(line); c.hp = Math.max(0, c.hp - dmg);
+    if(isCrit) SFX.crit(); else SFX.hit();
+    buzz(18);
   } else {
     line += (r === 1 ? '大失败，未命中。' : '未命中。');
     c.log.push(line);
@@ -678,7 +1138,7 @@ function magicMissile(){
   for(let i=0;i<3;i++) d += rng(4) + 1;
   c.hp = Math.max(0, c.hp - d);
   c.log.push(`魔法飞弹：3 发必中，共造成 ${d} 点力场伤害。`);
-  trimLog(c);
+  trimLog(c); SFX.hit(); buzz(16);
   if(c.hp <= 0){ winCombat(); return; }
   hagTurn();
 }
@@ -687,7 +1147,7 @@ function scorchingRay(){
   const c = S.combat; let total = 0, parts = [];
   for(let i=0;i<3;i++){
     const r = rng(20);
-    if(r === 20 || (r !== 1 && r + 5 >= c.ac)){
+    if(r === 20 || (r !== 1 && r + 5 + pollMod() >= c.ac)){
       let d = rollExpr('2d6').total;
       if(c.kind === 'paper') d *= 2;
       total += d;
@@ -697,21 +1157,22 @@ function scorchingRay(){
   c.hp = Math.max(0, c.hp - total);
   c.log.push(`灼热射线：${parts.join('；')}；合计 ${total} 点火焰伤害。`);
   trimLog(c);
+  if(total > 0){ SFX.hit(); buzz(18); }
   if(c.hp <= 0){ winCombat(); return; }
   hagTurn();
 }
 
 function sacredFlame(){
   const c = S.combat;
-  const sv = rng(20) + (c.weak ? 0 : 1);
+  const sv = rng(20) + ((c.kind === 'hag' && !c.weak) ? 1 : 0);
   if(sv >= 13){
-    c.log.push(`圣火术：岑婆敏捷豁免 d20=${sv} ≥ DC 13，成功，无伤害。`);
+    c.log.push(`圣火术：${c.name} 敏捷豁免 d20=${sv} ≥ DC 13，成功，无伤害。`);
     trimLog(c);
   } else {
     const d = rng(8);
     c.hp = Math.max(0, c.hp - d);
-    c.log.push(`圣火术：岑婆敏捷豁免失败，受到 ${d} 点光耀伤害。`);
-    trimLog(c);
+    c.log.push(`圣火术：${c.name} 敏捷豁免失败，受到 ${d} 点光耀伤害。`);
+    trimLog(c); SFX.hit(); buzz(16);
   }
   if(c.hp <= 0){ winCombat(); return; }
   hagTurn();
@@ -719,7 +1180,7 @@ function sacredFlame(){
 
 function blowLamp(){
   const c = S.combat;
-  const r = rng(20); const b = bonusOf('巧手'); const total = r + b;
+  const r = rng(20); const b = bonusOf('巧手') + pollMod(); const total = r + b;
   const ok = r === 20 || (r !== 1 && total >= 15);
   S.stats.rolls++; if(ok) S.stats.ok++;
   if(ok){
@@ -727,53 +1188,131 @@ function blowLamp(){
     c.weak = true; c.max = Math.min(c.max, 26); c.hp = Math.min(c.hp, 26);
     c.ac = 13; c.atk = 4; c.dmg = '1d6+2';
     c.log.push(`吹灭命灯：d20=${r} +${b}=${total} ≥ 15 成功！绿火熄灭，岑婆惨叫着跪倒——她失去了不死之身（AC 13，HP 26）。`);
-    trimLog(c); hagTurn();
+    trimLog(c); SFX.good();
+    hagTurn();
   } else {
     c.log.push(`吹灭命灯：d20=${r} +${b}=${total} < 15，火苗晃了一下，没灭！`);
-    trimLog(c); hagTurn();
+    trimLog(c); SFX.bad();
+    hagTurn();
   }
+}
+
+/* HP 归零：每局第一次自动进行死亡豁免（d20 ≥ 10 稳定，回复 1 点生命） */
+function deathSave(){
+  const c = S.combat;
+  if(S.flags.deathSavedUsed){ ending('death'); return; }
+  const r = rng(20);
+  S.stats.rolls++;
+  const ok = r >= 10;
+  if(ok) S.stats.ok++;
+  SFX.dice(); setTimeout(()=>{ ok ? SFX.good() : SFX.bad(); }, 260);
+  showCheck({ label:'死亡豁免 · 每局一次', r, bonus:0, total:r, dc:10, success:ok, crit:r===20, fumble:r===1,
+    note:'d20 ≥ 10 即稳住伤势' }, ()=>{
+    if(ok){
+      S.flags.deathSavedUsed = 1;
+      S.hp = 1;
+      if(S.combat){ S.combat.log.push('死亡豁免成功——你咳出一口河水，硬撑着站了起来（HP 1）。'); trimLog(S.combat); }
+      save(); render();
+    } else {
+      ending('death');
+    }
+  });
 }
 
 function hagTurn(){
   const c = S.combat; if(!c) return;
 
   if(c.kind === 'hag' && c.round % 3 === 0 && !c.mist){
-    c.mist = true;
-    c.log.push('——雾隐—— 岑婆化作一团水雾！你的下一次攻击将处于劣势。');
-    trimLog(c);
-    c.shield = false; c.disengage = false; c.actionUsed = false; c.bonusUsed = false; c.round++;
-    render(); return;
+    if(c.mistDodge > 0){
+      c.mistDodge--;
+      c.log.push('——雾隐—— 岑婆化作一团水雾……但你早已推演出她藏身的方向：看破！雾隐失效。');
+      trimLog(c);
+    } else {
+      c.mist = true;
+      c.log.push('——雾隐—— 岑婆化作一团水雾！你的下一次攻击将处于劣势。');
+      if(S.flags.meme){
+        S.hp = Math.max(1, S.hp - 2);
+        c.log.push('低语循着模因钻进你的耳朵：「灯在约在，灯灭约毁……」（受到 2 点心灵伤害）');
+        SFX.hurt();
+      }
+      pollAdd(1, '雾隐');
+      trimLog(c);
+      c.shield = false; c.disengage = false; c.actionUsed = false; c.bonusUsed = false; c.spiritHold = false; c.round++;
+      render(); return;
+    }
   }
+
+  /* 协力者阿灰：每轮先出手一次（塔莎式协力者，武者） */
+  if(c.ally && c.ally.hp > 0){
+    const ar = rng(20);
+    if(ar === 20 || (ar !== 1 && ar + c.ally.atk >= c.ac)){
+      const ad = rollExpr(c.ally.dmg).total + (ar === 20 ? rollExpr('1d6').total : 0);
+      c.hp = Math.max(0, c.hp - ad);
+      c.log.push(`阿灰（灯杆）：d20=${ar}${ar===20?'（暴击）':''} 命中，造成 ${ad} 点伤害。`);
+      SFX.hit();
+    } else {
+      c.log.push(`阿灰（灯杆）：d20=${ar} 未命中。`);
+    }
+    trimLog(c);
+    if(c.hp <= 0){ winCombat(); return; }
+  }
+
+  /* 岑婆出手：若有阿灰且还站着，一半概率打阿灰 */
+  let target = 'player';
+  if(c.ally && c.ally.hp > 0 && rng(2) === 1) target = 'ally';
 
   const mode = c.disengage ? 'dis' : 'normal';
   const r1 = rng(20), r2 = rng(20);
   const r = mode === 'dis' ? Math.min(r1,r2) : r1;
-  const ac = S.ac + (c.shield ? 5 : 0);
+  const ac = target === 'ally' ? c.ally.ac : (S.ac + (c.shield ? 5 : 0));
   const hit = r === 20 || (r !== 1 && r + c.atk >= ac);
   if(hit){
     const dmg = rollExpr(c.dmg).total;
-    S.hp = Math.max(0, S.hp - dmg);
-    c.log.push(`${c.name}攻击：d20=${r}${mode==='dis'?'（劣势）':''} +${c.atk}=${r+c.atk} vs AC ${ac}，命中，你受到 ${dmg} 点伤害。`);
+    if(target === 'player'){
+      S.hp = Math.max(0, S.hp - dmg);
+      c.log.push(`${c.name}攻击你：d20=${r}${mode==='dis'?'（劣势）':''} +${c.atk}=${r+c.atk} vs AC ${ac}，命中，你受到 ${dmg} 点伤害。`);
+      SFX.hurt(); buzz(30);
+    } else {
+      c.ally.hp = Math.max(0, c.ally.hp - dmg);
+      c.log.push(`${c.name}攻向阿灰：d20=${r}${mode==='dis'?'（劣势）':''} +${c.atk}=${r+c.atk} vs AC ${ac}，命中，阿灰受到 ${dmg} 点伤害。`);
+      if(c.ally.hp <= 0) c.log.push('阿灰闷哼一声，倒在泥水里，手里的灯杆滚到一边。');
+    }
   } else {
-    c.log.push(`${c.name}攻击：d20=${r}${mode==='dis'?'（劣势）':''} +${c.atk}=${r+c.atk} vs AC ${ac}，未命中。`);
+    const who = target === 'ally' ? '阿灰' : '你';
+    c.log.push(`${c.name}攻向${who}：d20=${r}${mode==='dis'?'（劣势）':''} +${c.atk}=${r+c.atk} vs AC ${ac}，未命中。`);
   }
   trimLog(c);
 
-  if(c.spirit > 0){
+  /* 灵体武器：后续轮次自动攻击 */
+  if(c.spirit > 0 && !c.spiritHold){
     c.spirit--;
     const sr = rng(20);
-    if(sr === 20 || (sr !== 1 && sr + 5 >= c.ac)){
+    if(sr === 20 || (sr !== 1 && sr + 5 + pollMod() >= c.ac)){
       const sd = rollExpr('1d8+3').total;
       c.hp = Math.max(0, c.hp - sd);
       c.log.push(`灵体武器：d20=${sr} 命中，造成 ${sd} 点力场伤害。`);
+      SFX.hit();
     } else c.log.push(`灵体武器：d20=${sr} 未命中。`);
     trimLog(c);
   }
+  c.spiritHold = false;
 
   c.shield = false; c.disengage = false; c.actionUsed = false; c.bonusUsed = false; c.round++;
 
+  if(c.hp > 0){
+    if(c.kind === 'hag' && !c.taunt1 && c.hp <= Math.floor(c.max / 2)){
+      c.taunt1 = true;
+      c.log.push('岑婆踉跄后退，尖声叫道：「你打散了我，灯一亮，我还会回来——」');
+    }
+    if(c.kind === 'hag' && !c.taunt2 && c.hp <= 10){
+      c.taunt2 = true;
+      c.log.push('岑婆的身影淡得像一层水汽：「灯……我的灯还在……」');
+    }
+    trimLog(c);
+  }
+
   if(c.hp <= 0){ winCombat(); return; }
-  if(S.hp <= 0){ ending('death'); return; }
+  if(S.hp <= 0){ deathSave(); return; }
   render();
 }
 
@@ -790,9 +1329,9 @@ function buildActions(){
     A.push({ label:'细剑攻击', hint:'动作 · +5 命中 · 1d8+3 穿刺' + (c.sneak ? ' · 潜行就绪：优势 +2d6' : ''), dis:noA(), fn:()=>{ c.actionUsed = true; basicAttack({ name:'细剑', bonus:5, dmg:'1d8+3', sneak:true }); } });
     B.push({ label:'灵巧动作 · 隐匿', hint:'附赠 · 敏捷（隐匿）+7 vs DC 13 · 成功后下一击优势 +2d6', dis:noB(), fn:()=>{
       c.bonusUsed = true;
-      const r = rng(20), total = r + 7, ok = r === 20 || (r !== 1 && total >= 13);
+      const sb = 7 + pollMod(); const r = rng(20), total = r + sb, ok = r === 20 || (r !== 1 && total >= 13);
       S.stats.rolls++; if(ok) S.stats.ok++;
-      showCheck({ label:'敏捷（隐匿）', r, bonus:7, total, dc:13, success:ok, crit:r===20, fumble:r===1 }, ()=>{
+      showCheck({ label:'敏捷（隐匿）', r, bonus:sb, total, dc:13, success:ok, crit:r===20, fumble:r===1 }, ()=>{
         if(ok){ c.sneak = true; c.log.push('你隐入纸灰与雨幕的暗影里——下一击将具有优势并附加 2d6 偷袭。'); }
         else c.log.push('雨幕太密，你没能藏好。');
         trimLog(c); render();
@@ -802,9 +1341,31 @@ function buildActions(){
   } else if(id === 'xuanzhen'){
     A.push({ label:'圣火术', hint:'动作 · 敏捷豁免 DC 13 · 1d8 光耀', dis:noA(), fn:()=>{ c.actionUsed = true; sacredFlame(); } });
     A.push({ label:'钉头锤攻击', hint:'动作 · +4 命中 · 1d6+2 钝击', dis:noA(), fn:()=>{ c.actionUsed = true; basicAttack({ name:'钉头锤', bonus:4, dmg:'1d6+2' }); } });
-    A.push({ label:'引导神力 · 挽转生命', hint:'动作 · 回复 15 点生命（每场 1 次）', dis:noA() || res.channel < 1, fn:()=>{ c.actionUsed = true; res.channel--; heal(15, '引导神力'); hagTurn(); } });
-    B.push({ label:'灵体武器', hint:'附赠 · 召唤持续 3 轮的灵体武器（每轮 +5 / 1d8+3）', dis:noB() || c.spirit > 0, fn:()=>{ c.bonusUsed = true; c.spirit = 3; c.log.push('一柄银色的灵体战锤浮现在你身侧。'); trimLog(c); render(); } });
-    B.push({ label:'治愈真言', hint:`附赠 · 回复 1d4+3（剩余 ${res.healWord} 次）`, dis:noB() || res.healWord < 1, fn:()=>{ c.bonusUsed = true; res.healWord--; const r = rollExpr('1d4+3'); heal(r.total, '治愈真言'); render(); } });
+    const cap = Math.floor(S.maxHp / 2);
+    A.push({ label:'引导神力 · 维持生命', hint:`动作 · 回复至多 15 点，但不超过生命上限的一半（${cap}）· 每场 1 次`, dis:noA() || res.channel < 1 || S.hp >= cap, fn:()=>{
+      c.actionUsed = true; res.channel--;
+      const before = S.hp;
+      S.hp = Math.min(S.maxHp, Math.min(S.hp + 15, cap));
+      c.log.push(`引导神力·维持生命：圣光自你掌心涌出，回复 ${S.hp - before} 点生命（不得超过生命上限的一半 ${cap}；HP ${S.hp}/${S.maxHp}）。`);
+      trimLog(c); SFX.heal();
+      hagTurn();
+    }});
+    B.push({ label:'灵体武器', hint:'附赠 · 召唤当回合立刻攻击一次，之后每轮自动攻击（共 3 轮）· +5 / 1d8+3', dis:noB() || c.spirit > 0, fn:()=>{
+      c.bonusUsed = true; c.spirit = 2; c.spiritHold = true;
+      c.log.push('一柄银色的灵体战锤浮现在你身侧，随着你的手势当空砸落——');
+      const sr = rng(20);
+      if(sr === 20 || (sr !== 1 && sr + 5 + pollMod() >= c.ac)){
+        let sd = rollExpr('1d8+3').total;
+        if(sr === 20) sd += rollExpr('1d8').total;
+        c.hp = Math.max(0, c.hp - sd);
+        c.log.push(`灵体武器（召唤当回合）：d20=${sr}${sr===20?'（暴击）':''} 命中，造成 ${sd} 点力场伤害。`);
+        SFX.hit();
+      } else c.log.push(`灵体武器（召唤当回合）：d20=${sr} 未命中。`);
+      trimLog(c);
+      if(c.hp <= 0){ winCombat(); return; }
+      render();
+    }});
+    B.push({ label:'治愈真言', hint:`附赠 · 回复 1d4+6（含生命门徒 +3；剩余 ${res.healWord} 次）`, dis:noB() || res.healWord < 1, fn:()=>{ c.bonusUsed = true; res.healWord--; const r = rollExpr('1d4+6'); heal(r.total, '治愈真言'); render(); } });
   } else if(id === 'baiyan'){
     A.push({ label:'火焰箭', hint:'动作 · 法术攻击 +5 命中 · 1d10 火焰（纸人怕火）', dis:noA(), fn:()=>{ c.actionUsed = true; basicAttack({ name:'火焰箭', bonus:5, dmg:'1d10', fire:true }); } });
     A.push({ label:'魔法飞弹', hint:`动作 · 1 环（余 ${res.lv1}）· 3 发必中，各 1d4+1`, dis:noA() || res.lv1 < 1, fn:()=>{ c.actionUsed = true; res.lv1--; magicMissile(); } });
@@ -826,7 +1387,14 @@ function buildActions(){
 }
 
 /* ================= 渲染 ================= */
-function topbar(withButtons){
+const app = () => document.getElementById('app');
+const ov = () => document.getElementById('overlay');
+function openOverlay(html){ ov().innerHTML = html; ov().classList.remove('hidden'); }
+function closeOverlay(){ ov().classList.add('hidden'); ov().innerHTML = ''; }
+
+let _prevHp = null;
+
+function topbar(withButtons, hit){
   const ch = CHARS[S.charId];
   const pct = Math.max(0, Math.round(S.hp / S.maxHp * 100));
   let chips = '';
@@ -834,14 +1402,15 @@ function topbar(withButtons){
   if(S.inv.contract) chips += '<span class="chip">契书</span>';
   if((S.inv.herb||0) > 0) chips += `<span class="chip">草药包 ×${S.inv.herb}</span>`;
   if(S.hagWeak) chips += '<span class="chip">命灯已灭</span>';
+  if((S.poll||0) > 0) chips += `<span class="chip" style="border-color:rgba(150,90,160,.5);color:#c9a6d6">心蚀 ${S.poll}/6</span>`;
   return `<div class="top">
       <div class="seal">渡</div>
-      <div class="brand">渡灯 · ${ch.name}</div>
-      ${withButtons ? `<button class="tbtn" data-act="open-char">角</button>
-      <button class="tbtn" data-act="open-rules">?</button>
-      <button class="tbtn" data-act="open-dice">骰</button>` : ''}
+      <div class="brand">渡灯<span class="who">${ch.name}</span></div>
+      ${withButtons ? `<button class="tbtn" data-act="open-book" aria-label="手记">记</button>
+      <button class="tbtn" data-act="open-rules" aria-label="规则">?</button>
+      <button class="tbtn" data-act="open-dice" aria-label="骰子">骰</button>` : ''}
     </div>
-    ${withButtons ? `<div class="stats">
+    ${withButtons ? `<div class="stats${hit?' hit':''}">
       <span>HP ${S.hp}/${S.maxHp}</span><div class="hp"><i style="width:${pct}%"></i></div><span>AC ${S.ac + ((S.combat&&S.combat.shield)?5:0)}</span>
     </div>${chips ? `<div class="chips">${chips}</div>` : ''}` : ''}`;
 }
@@ -852,16 +1421,23 @@ function paras(t){
 
 function renderTitle(){
   const has = !!loadSave();
+  const got = ENDING_ORDER.filter(k=>META.endings[k]).length;
+  const dots = ENDING_ORDER.map(k=>{
+    const e = ENDINGS[k], u = !!META.endings[k];
+    return `<div class="tdot${u?' got':''}">${u ? e.n : '？'}</div>`;
+  }).join('');
   app().innerHTML = `<div class="hero">
       <div class="bigseal">渡</div>
       <h1>渡 灯</h1>
       <div class="sub">寒水渡 · 孤灯客栈 · 一夜之约</div>
       <div class="intro">D&amp;D 5e 单人民俗悬疑跑团 · 手机可玩</div>
+      <div class="tprog">结局收集 ${got}/7<div class="tdots">${dots}</div></div>
       <div style="width:100%">
         <button class="choice" data-act="new-game">开始新的一局</button>
         ${has ? `<button class="choice" data-act="continue-game">继续上次的旅程</button>` : ''}
         <button class="choice" data-act="open-rules">规则速查</button>
-        <button class="choice" data-act="open-dice">自由骰子</button>
+        <button class="choice" data-act="open-dice">自由骰子 · 掷筊问卜</button>
+        <button class="choice" data-act="open-settings">设置</button>
       </div>
       <div class="foot">原创模组 · 基于 D&amp;D 5e（2014）规则 · 可离线运行</div>
     </div>`;
@@ -879,10 +1455,14 @@ function renderPick(){
     <div class="chapter">雨夜 · 寒水渡口</div>
     ${cards}
     <div class="foot">四位角色均为 3 级预设卡 · 选择后无法更改（可随时重开）</div>`;
+  window.scrollTo(0, 0);
 }
 
 function renderPlay(){
-  let h = topbar(true);
+  const hit = (typeof _prevHp === 'number' && S.hp < _prevHp);
+  _prevHp = S.hp;
+  let h = topbar(true, hit);
+  const viewKey = S.combat ? 'combat' : ('scene:' + S.scene);
   if(S.combat) h += renderCombat();
   else {
     const sc = SCENES[S.scene];
@@ -890,11 +1470,15 @@ function renderPlay(){
     const choices = typeof sc.choices === 'function' ? sc.choices() : sc.choices;
     window.__choices = choices;
     h += `<div class="chapter">${sc.ch}</div>
-      <div class="story">${paras(sc.text())}</div>
-      <div class="choices">${choices.map((c,i)=>`<button class="choice${c.dis?' dis':''}" data-act="choice" data-i="${i}" ${c.dis?'disabled':''}>${c.t}${c.hint?`<span class="hint">${c.hint}</span>`:''}</button>`).join('')}</div>`;
+      <div class="story">${paras(sc.text())}${(S.flags.meme && sc.whisper) ? '<p class="whisper">……灯在，约在，灯灭约毁……</p>' : ''}</div>
+      <div class="choices">${choices.map((c,i)=>`<button class="choice${c.dis?' dis':''}" data-act="choice" data-i="${i}" style="animation-delay:${Math.min(i,8)*45}ms" ${c.dis?'disabled':''}>${c.t}${c.hint?`<span class="hint">${c.hint}</span>`:''}</button>`).join('')}</div>`;
   }
   app().innerHTML = h;
-  window.scrollTo(0, 0);
+  if(hit){
+    const v = document.createElement('div'); v.className = 'dmg-vignette';
+    document.body.appendChild(v); setTimeout(()=>{ if(v.parentNode) v.parentNode.removeChild(v); }, 620);
+  }
+  if(window.__lastView !== viewKey){ window.__lastView = viewKey; window.scrollTo(0, 0); }
 }
 
 function renderCombat(){
@@ -903,13 +1487,20 @@ function renderCombat(){
   const pct = Math.max(0, Math.round(c.hp / c.max * 100));
   const btn = (g, i, it) => `<button class="choice${it.dis?' dis':''}" data-act="cact" data-g="${g}" data-i="${i}" ${it.dis?'disabled':''}>${it.label}${it.hint?`<span class="hint">${it.hint}</span>`:''}</button>`;
   const log = c.log.slice(-5).map(l => `<div>${l}</div>`).join('');
+  let ally = '';
+  if(c.ally){
+    if(c.ally.hp > 0) ally = `<div class="ally"><span>${c.ally.name}（协力者）</span><div class="abar"><i style="width:${Math.round(c.ally.hp / c.ally.max * 100)}%"></i></div><span>HP ${c.ally.hp}/${c.ally.max}</span></div>`;
+    else ally = `<div class="ally" style="opacity:.55"><span>${c.ally.name} 已倒下</span></div>`;
+  }
   return `<div class="chapter">战斗 · 第 ${c.round} 轮</div>
     <div class="enemy">
       <h3>${c.name}${c.weak?'（命灯已灭）':''}</h3>
       <div class="ebar"><i style="width:${pct}%"></i></div>
-      <div class="emeta"><span>HP ${c.hp}/${c.max}</span><span>AC ${c.ac}</span></div>
+      <div class="emeta"><span>HP ${c.hp}/${c.max}</span><span>AC ${c.ac}${c.mistDodge > 0 ? `　·　看破 ×${c.mistDodge}` : ''}</span></div>
     </div>
+    ${ally}
     <div class="blog">${log}</div>
+    ${pollMod() < 0 ? '<div class="muted" style="margin-top:4px">心蚀 ≥3：它在看着你——你的命中与所有检定 −1。</div>' : ''}
     <div class="sect">动作（每回合 1 个）</div>
     ${A.map((it,i)=>btn('a', i, it)).join('')}
     <div class="sect">附赠动作（每回合 1 个，不结束回合）</div>
@@ -920,51 +1511,152 @@ function renderCombat(){
 function renderEnding(){
   const e = ENDINGS[S.ending] || ENDINGS.death;
   const ch = CHARS[S.charId];
+  const got = ENDING_ORDER.filter(k=>META.endings[k]).length;
+  const grid = ENDING_ORDER.map(k=>{
+    const ee = ENDINGS[k], u = !!META.endings[k];
+    return `<div class="ecell${u?' got':''}"><b>${u ? ee.n : '？？'}</b>${u ? '已解锁' : '未解锁'}</div>`;
+  }).join('');
   app().innerHTML = `<div class="endwrap">
       <div class="ekicker">${e.k}</div>
+      ${S.newEnding ? '<div class="newending">新结局解锁</div>' : ''}
       <h2 style="color:${e.c}">${e.t}</h2>
       <div class="story">${e.text.map(p=>`<p>${p}</p>`).join('')}</div>
       <p style="color:${e.c};font-size:15px;letter-spacing:.06em">${e.line}</p>
-      <div class="endsum">角色：${ch.name}（${ch.role}）<br>本次跑团：共掷骰 ${S.stats.rolls} 次，成功 ${S.stats.ok} 次</div>
+      <div class="endsum">角色：${ch.name}（${ch.role}）<br>本次跑团：共掷骰 ${S.stats.rolls} 次，成功 ${S.stats.ok} 次　·　线索 ${clueCount()}/${TOTAL_CLUES}<br>心蚀 ${S.poll||0}/6　·　推理 ${S.flags.deduceDone ? (S.deduceScore||0) : '—'}/4　·　结局收集：${got}/7</div>
+      <div class="egrid">${grid}</div>
     </div>
     <div class="choices">
       <button class="choice" data-act="again-same">用 ${ch.name} 再开一局</button>
       <button class="choice" data-act="new-game">换一个角色重新开始</button>
       <button class="choice" data-act="to-title">回到标题</button>
     </div>`;
+  window.__lastView = null;
   window.scrollTo(0, 0);
 }
 
 function render(){
-  if(!S){ renderTitle(); return; }
-  if(S.screen === 'title'){ renderTitle(); return; }
+  if(!S || S.screen === 'title'){ renderTitle(); return; }
   if(S.screen === 'pick'){ renderPick(); return; }
   if(S.screen === 'ending'){ renderEnding(); return; }
   renderPlay();
 }
 
 /* ================= 弹窗 ================= */
-function openChar(){
-  const ch = CHARS[S.charId];
-  const mods = Object.entries(ch.mods).map(([k,v])=>`${k} ${v>=0?'+':''}${v}`).join(' · ');
-  openOverlay(`<div class="modal">
-    <h2>${ch.name}</h2>
-    <p style="color:#b6905f;margin-top:-4px">${ch.role}</p>
-    <p>HP ${S.hp}/${S.maxHp}　AC ${S.ac}　属性：${mods}</p>
-    <p>技能加值：${Object.entries(ch.skills).filter(([k])=>['察觉','调查','洞悉','游说','巧手','隐匿','宗教','历史'].includes(k)).map(([k,v])=>k+(v>=0?'+':'')+v).join('　')}</p>
-    <ul>${ch.feats.map(f=>`<li>${f}</li>`).join('')}</ul>
-    <button class="close" data-act="ov-close">关闭</button>
+function showCheck(d, cb){
+  const verdict = d.success ? (d.crit ? '大成功！' : '成功') : (d.fumble ? '大失败……' : '失败');
+  const sign = d.bonus >= 0 ? '+' : '−';
+  SFX.dice(); buzz(8);
+  setTimeout(()=>{ d.success ? SFX.good() : SFX.bad(); }, 260);
+  openOverlay(`<div class="modal" style="text-align:center">
+    <div style="font-size:12px;letter-spacing:.2em;color:#b08a5f">${d.label}</div>
+    <div class="dnum">${d.r}</div>
+    ${d.advNote ? `<div style="font-size:12px;color:#8fa0b4;margin-top:4px">${d.advNote}</div>` : ''}
+    <div class="dform">d20 ${sign} ${Math.abs(d.bonus)} = <b>${d.total}</b>　·　DC ${d.dc}</div>
+    ${d.note ? `<div style="font-size:12px;color:#8fa0b4;margin-top:4px">${d.note}</div>` : ''}
+    <div class="dres ${d.success?'ok':'no'}">${verdict}</div>
+    <button class="close" data-act="ov-ok">继续</button>
   </div>`);
+  window.__ovcb = cb;
 }
 
-function openRules(){
+function rollCheck(o){
+  let r = rng(20), advNote = '';
+  if(o.adv){
+    const r2 = rng(20);
+    advNote = `优势：另掷 d20 = ${r2}，取较高者`;
+    if(r2 > r) r = r2;
+  }
+  const pen = pollMod();
+  const bonus = o.bonus + pen;
+  const total = r + bonus;
+  const crit = r === 20, fumble = r === 1;
+  const success = crit || (!fumble && total >= o.dc);
+  S.stats.rolls++; if(success) S.stats.ok++;
+  showCheck({ label:o.label, r, bonus, total, dc:o.dc, success, crit, fumble, advNote, note: pen ? '心蚀 ≥3：检定 −1' : '' }, () => {
+    if(success) o.ok(); else o.fail();
+  });
+}
+
+function charHTML(){
+  const ch = CHARS[S.charId];
+  const mods = Object.entries(ch.mods).map(([k,v])=>`${k} ${v>=0?'+':''}${v}`).join(' · ');
+  const skills = ['察觉','调查','洞悉','游说','隐匿','巧手','宗教','历史','运动','威吓'].map(k=>`${k} ${ch.skills[k]>=0?'+':''}${ch.skills[k]}`).join('　');
+  const ac = S.ac + ((S.combat && S.combat.shield) ? 5 : 0);
+  return `<h2>${ch.name}</h2>
+    <p style="color:#b6905f;margin-top:-4px">${ch.role}</p>
+    <p>${ch.brief}</p>
+    <p>HP ${S.hp}/${S.maxHp}　AC ${ac}　属性：${mods}</p>
+    <p style="font-size:13px">技能：${skills}</p>
+    <h3>特性</h3>
+    <ul>${ch.feats.map(f=>`<li>${f}</li>`).join('')}</ul>`;
+}
+
+function cluesHTML(){
+  if(!S) return '<p>还没有开始这一夜。</p>';
+  const pl = S.poll || 0;
+  const pdesc = pl === 0 ? '你的心神还算清明。看见不该看的东西，心蚀会增加。'
+    : pl <= 2 ? '耳边偶尔有细小的水声。再深一点，它就会开始认得你。'
+    : pl <= 4 ? '它在看着你：命中与所有检定 −1。你已经开始「看见」别人看不见的东西。'
+    : pl === 5 ? '低语缠身：每场战斗开始时受 1d4 心灵伤害（命中与检定 −1）。'
+    : '河在叫你的名字。到渡口去——会多出一条路。';
+  let h = `<h2>手记 · 线索</h2>
+    <div class="clue" style="border-color:rgba(150,90,160,.45);background:rgba(90,40,100,.12)"><h4 style="color:#d3b0e0">心蚀 ${pl}/6</h4><p>${pdesc}</p></div>
+    <p class="muted" style="margin-top:-4px">已记下 ${clueCount()}/${TOTAL_CLUES} 条线索。探索得越多，最后一夜越有把握。</p>`;
+  const keys = Object.keys(CLUES).filter(k=>S.flags[k]);
+  if(keys.length) h += keys.map(k=>`<div class="clue"><h4>${CLUES[k].t}</h4><p>${CLUES[k].d}</p></div>`).join('');
+  else h += '<p class="muted">（手记还是空的。多和人说说话，多看看四周。）</p>';
+  if(S.inv.lamp) h += `<div class="clue"><h4>${CLUES.lamp.t}（物品）</h4><p>${CLUES.lamp.d}</p></div>`;
+  if(S.inv.contract) h += `<div class="clue"><h4>${CLUES.contract.t}（物品）</h4><p>${CLUES.contract.d}</p></div>`;
+  return h;
+}
+
+function rulesHTML(){
+  return `<h2>规则速查</h2>
+  <h3>检定</h3>
+  <p>掷 d20 + 调整值（属性调整值或技能加值），≥ DC 即成功；d20 掷出 20 大成功，掷出 1 大失败。</p>
+  <h3>优势 / 劣势</h3>
+  <p>掷两个 d20，优势取高、劣势取低；多个同类优势或劣势不叠加。</p>
+  <h3>战斗</h3>
+  <p>每回合 1 个动作 + 1 个附赠动作。动作（攻击、施法、吹灯、逃跑）用完后轮到敌人；附赠动作（回气、治愈真言、护盾术、草药包等）不结束回合。</p>
+  <h3>死亡豁免</h3>
+  <p>生命归零时，每局第一次会掷一次「死亡豁免」：d20 ≥ 10 即稳住伤势，回复 1 点生命继续；失败则身亡。</p>
+  <h3>短休</h3>
+  <p>在旧河神庙的神龛前可以歇脚一次，花 2 粒生命骰（每粒 d8 + 体质调整值）回复生命。</p>
+  <h3>协力者</h3>
+  <p>若在客栈留意过哑巴伙计阿灰，最后一战他会握着灯杆出手相助（HP 20，+4 命中 1d6+2）；岑婆也会转而攻击他。</p>
+  <h3>心蚀（心灵污染）</h3>
+  <p>看见不该看的东西会累积「心蚀」（0–6，封顶 6）：井里的东西、壁画的空白、命灯的火、雾隐……<br>心蚀 ≥3：所有命中与检定 −1（它在看着你）；≥5：每场战斗开始时受 1d4 心灵伤害；=6：渡口多出一条「走向河心」的路。</p>
+  <h3>模因：渡灯纹</h3>
+  <p>读懂壁画或碑文后，那个纹样就会缠上你：场景里会浮现低语，默念它能换来一个真相（心蚀 +1）；此后每次「雾隐」还会额外受到 2 点心灵伤害。</p>
+  <h3>推理（四问）</h3>
+  <p>第三幕前可以「把这一夜想明白」：四道指认题，答得越准，终战看破「雾隐」的次数越多（看破：那一回合雾隐失效，她照样要挨打，也轮到你出手）。</p>
+  <h3>本模组</h3>
+  <p>原创《渡灯》——雨夜投宿、后院纸人、旧河神庙、子时渡灯四幕；共有 7 种结局，可在标题画面查看收集进度。</p>
+  <p class="muted">基于 D&amp;D 5e（2014）规则简化，非官方内容。</p>`;
+}
+
+function settingsHTML(){
+  return `<h2>设置</h2>
+  <div class="setrow"><span>音效（含雨声）</span><button class="tog${META.sound?' on':''}" data-act="toggle-sound">${META.sound?'开':'关'}</button></div>
+  <div class="setrow"><span>振动反馈</span><button class="tog${META.vibrate?' on':''}" data-act="toggle-vibrate">${META.vibrate?'开':'关'}</button></div>
+  ${S ? `<h3>本局</h3>
+    <button class="close" data-act="restart-run">重新开始本局（换角色）</button>
+    <button class="close" data-act="to-title-2">保存并回到标题</button>` : ''}
+  <p class="muted" style="margin-top:12px">进度自动保存在本机浏览器中；清除浏览器数据会丢失存档。</p>`;
+}
+
+function openBook(tab){
+  const canChar = !!S;
+  const tabs = canChar ? ['人物','线索','规则','设置'] : ['规则','设置'];
+  if(tabs.indexOf(tab) < 0) tab = tabs[0];
+  let body = '';
+  if(tab === '人物') body = charHTML();
+  else if(tab === '线索') body = cluesHTML();
+  else if(tab === '规则') body = rulesHTML();
+  else body = settingsHTML();
   openOverlay(`<div class="modal">
-    <h2>规则速查</h2>
-    <p><b>D20 检定</b>：掷 d20 + 调整值（属性调整值或技能加值），≥ DC 即成功；掷出 20 大成功，掷出 1 大失败。</p>
-    <p><b>优势 / 劣势</b>：掷两个 d20，取高 / 取低。</p>
-    <p><b>战斗</b>：每回合 1 个动作 + 1 个附赠动作。动作（攻击、施法、吹灯、逃跑）用完后轮到敌人；附赠动作（回气、治愈真言、护盾术、草药包等）不结束回合。</p>
-    <p><b>本模组</b>：原创《渡灯》——雨夜投宿、后院纸人、旧河神庙、子时渡灯四幕；共有 6 种结局。</p>
-    <p style="color:#9b9485;font-size:12.5px">基于 D&amp;D 5e（2014）规则简化，非官方内容。</p>
+    <div class="tabs">${tabs.map(t=>`<button class="tab ${t===tab?'on':''}" data-act="book-tab" data-tab="${t}">${t}</button>`).join('')}</div>
+    <div class="bookbody">${body}</div>
     <button class="close" data-act="ov-close">关闭</button>
   </div>`);
 }
@@ -979,6 +1671,10 @@ function openDice(){
       <input id="dmod" type="number" value="0" inputmode="numeric" style="width:76px;margin-left:8px;background:#0d1219;border:1px solid var(--line);color:#fff;border-radius:8px;padding:7px 8px;font-size:16px;font-family:inherit">
     </label>
     <div id="dout" style="margin-top:14px;text-align:center;font-size:20px;color:#ffd8a0;min-height:28px"></div>
+    <div class="sect" style="margin-top:18px">掷筊问卜 · 民俗小占</div>
+    <p class="muted" style="margin:6px 0 10px">心里默念一个「要不要 / 是不是」的问题，再掷出一对筊杯：</p>
+    <button class="choice" style="text-align:center" data-act="roll-jiao">掷筊问事</button>
+    <div id="jiaoout" style="margin-top:12px;text-align:center;font-size:15px;color:#ffd8a0;line-height:1.8;min-height:28px"></div>
     <button class="close" data-act="ov-close">关闭</button>
   </div>`);
 }
@@ -989,17 +1685,35 @@ document.addEventListener('click', e => {
   if(!el) return;
   const act = el.dataset.act;
 
+  /* 首次点击时解锁音频（浏览器自动播放策略） */
+  SFX.unlock();
+  if(act !== 'roll-die' && act !== 'roll-jiao' && act !== 'cact' && act !== 'choice') SFX.tick();
+
   if(act === 'ov-ok'){ closeOverlay(); const cb = window.__ovcb; window.__ovcb = null; if(cb) cb(); return; }
   if(act === 'ov-close'){ closeOverlay(); return; }
 
-  if(act === 'new-game'){ S = { screen:'pick' }; render(); return; }
-  if(act === 'continue-game'){ const s = loadSave(); if(s){ S = s; render(); } return; }
-  if(act === 'to-title'){ S = null; render(); return; }
-  if(act === 'pick-char'){ S = newState(el.dataset.id); save(); render(); return; }
+  if(act === 'new-game'){ S = { screen:'pick' }; _prevHp = null; render(); return; }
+  if(act === 'continue-game'){ const s = loadSave(); if(s){ S = s; S.combat = null; _prevHp = null; window.__lastView = null; render(); } return; }
+  if(act === 'to-title'){ if(S && S.screen === 'play') save(); S = null; render(); return; }
+  if(act === 'to-title-2'){ closeOverlay(); if(S) save(); S = null; render(); return; }
+  if(act === 'pick-char'){ S = newState(el.dataset.id); _prevHp = null; window.__lastView = null; save(); render(); return; }
+  if(act === 'restart-run'){ closeOverlay(); S = { screen:'pick' }; _prevHp = null; render(); return; }
 
-  if(act === 'open-char'){ openChar(); return; }
-  if(act === 'open-rules'){ openRules(); return; }
+  if(act === 'open-book'){ openBook('人物'); return; }
+  if(act === 'open-rules'){ openBook('规则'); return; }
+  if(act === 'open-settings'){ openBook('设置'); return; }
   if(act === 'open-dice'){ openDice(); return; }
+  if(act === 'book-tab'){ openBook(el.dataset.tab); return; }
+
+  if(act === 'toggle-sound'){
+    META.sound = !META.sound; saveMeta(); SFX.setEnabled(META.sound); openBook('设置');
+    if(META.sound) SFX.good();
+    return;
+  }
+  if(act === 'toggle-vibrate'){
+    META.vibrate = !META.vibrate; saveMeta(); openBook('设置'); buzz(20);
+    return;
+  }
 
   if(act === 'roll-die'){
     const d = el.dataset.d;
@@ -1009,6 +1723,16 @@ document.addEventListener('click', e => {
     const r = rng(sides);
     const out = document.getElementById('dout');
     if(out) out.textContent = `${d} → ${r}${mod ? (mod>0?' + '+mod:' − '+Math.abs(mod)) + ' = ' + (r+mod) : ''}`;
+    SFX.dice(); buzz(8);
+    return;
+  }
+  if(act === 'roll-jiao'){
+    const n = rng(4);
+    const res = n <= 2 ? '圣筊' : (n === 3 ? '笑筊' : '阴筊');
+    const desc = res === '圣筊' ? '一平一凸：神明应允，可行。' : (res === '笑筊' ? '两平：神明笑而不答，换个问法再问。' : '两凸：神明不允，此路不通。');
+    const out = document.getElementById('jiaoout');
+    if(out) out.innerHTML = `〈 ${res} 〉<br>${desc}`;
+    SFX.dice(); setTimeout(()=>{ (res === '圣筊') ? SFX.good() : SFX.bad(); }, 240);
     return;
   }
 
@@ -1018,7 +1742,6 @@ document.addEventListener('click', e => {
     if(c && !c.dis) c.fn();
     return;
   }
-
   if(act === 'cact'){
     const g = el.dataset.g, i = +el.dataset.i;
     const acts = window.__cacts && window.__cacts[g];
@@ -1031,16 +1754,19 @@ document.addEventListener('click', e => {
     const id = S.charId;
     S = newState(id);
     S.screen = 'play'; S.scene = 'arrival';
+    _prevHp = null; window.__lastView = null;
     save(); render(); return;
   }
 });
 
 /* ================= 启动 ================= */
 (function init(){
+  loadMeta();
   const s = loadSave();
   if(s){ S = s; render(); }
   else { S = null; renderTitle(); }
 })();
+
 </script>
 </body>
 </html>
