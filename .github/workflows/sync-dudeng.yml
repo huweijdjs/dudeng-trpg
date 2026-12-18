@@ -1,0 +1,24 @@
+name: sync-dudeng-index
+on:
+  push:
+    paths:
+      - sync-dudeng-trigger.txt
+permissions:
+  contents: write
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download and verify
+        run: |
+          curl -fsSL --retry 3 -o index.html "https://aka.doubaocdn.com/s/iUVDQu6yGV"
+          echo "86448d4b0453264bb6367bae767949ebdf3d794ec3716e61cb17325678be28e8  index.html" | sha256sum -c -
+      - name: Commit and push
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add index.html
+          git diff --cached --quiet && echo "no change" && exit 0
+          git commit -m "feat: 渡灯 v2 全面优化（心蚀/模因/推理/短休/死亡豁免/协力者/手记/音效/结局收集）"
+          git push
