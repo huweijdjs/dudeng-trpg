@@ -128,8 +128,14 @@ body::before{
 .toast.show{opacity:1;transform:translate(-50%,0)}
 .dmg-vignette{position:fixed;inset:0;pointer-events:none;z-index:60;box-shadow:inset 0 0 120px 30px rgba(190,30,20,.55);opacity:0;animation:dmgflash .5s ease-out}
 .whisper{font-size:13.5px !important;color:#8f84a6 !important;font-style:italic;letter-spacing:.2em;text-align:center !important;opacity:.9}
+.pollveil{position:fixed;inset:0;pointer-events:none;z-index:55;opacity:0;transition:opacity .9s ease}
+.pollveil.p3,.pollveil.p4{opacity:1;background:radial-gradient(ellipse at 50% 46%,transparent 52%,rgba(88,40,128,.30) 100%)}
+.pollveil.p5{opacity:1;background:radial-gradient(ellipse at 50% 46%,transparent 44%,rgba(80,30,120,.46) 100%)}
+.pollveil.p6{opacity:1;background:radial-gradient(ellipse at 50% 46%,transparent 38%,rgba(70,20,110,.58) 100%);animation:pollPulse 2.6s ease-in-out infinite}
+@keyframes pollPulse{0%,100%{filter:brightness(1)}50%{filter:brightness(1.4)}}
+.codebox{width:100%;min-height:118px;margin-top:8px;background:#0d1219;border:1px solid var(--line);color:#e9e0cf;border-radius:10px;padding:10px;font:13px/1.5 ui-monospace,Menlo,Consolas,monospace;resize:vertical}
 @media (prefers-reduced-motion: reduce){
-  body::before,.seal,.story,.choice,.modal{animation:none !important}
+  body::before,.seal,.story,.choice,.modal,.pollveil.p6{animation:none !important}
 }
 </style>
 </head>
@@ -241,12 +247,12 @@ const CLUES = {
 const TOTAL_CLUES = Object.keys(CLUES).length;
 
 /* 跨局元数据：结局收集 + 设置 */
-let META = { endings:{}, sound:true, vibrate:true };
+let META = { endings:{}, sound:true, vibrate:true, runs:0, bestClues:0 };
 function loadMeta(){
   try{
     const m = JSON.parse(localStorage.getItem(META_KEY) || 'null');
     if(m && typeof m === 'object'){
-      META = Object.assign({ endings:{}, sound:true, vibrate:true }, m);
+      META = Object.assign({ endings:{}, sound:true, vibrate:true, runs:0, bestClues:0 }, m);
       if(!META.endings || typeof META.endings !== 'object') META.endings = {};
     }
   }catch(e){}
@@ -381,6 +387,22 @@ function loadSave(){
 }
 function clearSave(){ try{ localStorage.removeItem(SAVE_KEY); }catch(e){} }
 
+/* ---------- 存档码（跨设备携带本局进度） ---------- */
+function encodeSave(){
+  if(!S) return '';
+  try{ return 'DD1-' + btoa(unescape(encodeURIComponent(JSON.stringify(S)))); }catch(e){ return ''; }
+}
+function decodeSave(code){
+  try{
+    code = String(code || '').trim().replace(/\s+/g, '');
+    if(code.indexOf('DD1-') === 0) code = code.slice(4);
+    if(!code) return null;
+    const d = JSON.parse(decodeURIComponent(escape(atob(code))));
+    if(d && d.charId && CHARS[d.charId] && d.screen){ d.combat = null; return d; }
+  }catch(e){}
+  return null;
+}
+
 function addClue(k){
   if(!S || !CLUES[k] || S.flags[k]) return;
   S.flags[k] = 1;
@@ -421,6 +443,7 @@ function finishDeduce(){
 
 /* ================= 场景文本 ================= */
 function go(id){ S.scene = id; S.screen = 'play'; S.combat = null; save(); render(); }
+function dmark(ok){ S.deduceMarks = S.deduceMarks || []; S.deduceMarks.push(!!ok); }
 
 const SCENES = {
   arrival: {
@@ -907,7 +930,8 @@ const SCENES = {
 「把那个丫头留下。」她抬起浑浊的眼，「你们走。」`,
     choices(){
       const a = [];
-      if(!S.flags.deduceDone) a.push({ t:'（整理线索）把这一夜想明白', hint:'推理 · 四问 · 答对题数＝终战看破「雾隐」的次数', fn:()=>{ S.deduceCorrect = 0; go('deduce_1'); } });
+      if(!S.flags.deduceDone) a.push({ t:'（整理线索）把这一夜想明白', hint:'推理 · 四问 · 答对题数＝终战看破「雾隐」的次数', fn:()=>{ S.deduceCorrect = 0; S.deduceMarks = []; go('deduce_1'); } });
+      if(S.flags.deduceDone && (S.deduceScore || 0) < 4) a.push({ t:'把四问再想一遍', hint:'重新推理 · 心蚀 +1 · 以新成绩计算看破次数', fn:()=>{ pollAdd(1, '重想一遍'); S.deduceCorrect = 0; S.deduceMarks = []; S.flags.deduceDone = 0; S.deduceScore = 0; go('deduce_1'); } });
       if(S.flags.meme && !S.flags.memeDeep) a.push({ t:'（你没忍住）在心里把那半句默念完：「灯在约在——」', hint:'模因 · 心蚀 +1 · 也许能看见什么', fn:()=>{ S.flags.memeDeep = 1; S.flags.memeFrom = 'river'; addClue('memeDeep'); pollAdd(1, '渡灯纹'); go('r_meme'); } });
       a.push({ t:'「你是什么东西？柳娘和你做了什么交易？」', hint:'追问', fn:()=>{ addClue('hagTalk'); go('hag_talk'); } });
       a.push({ t:'「我替她上灯。」', hint:'写下自己的名字', fn:()=>ending('sacrifice') });
@@ -996,47 +1020,49 @@ const SCENES = {
 
 第一问：「柳娘」与「柳素」，到底是什么关系？`,
     choices:()=>[
-      { t:'母女——柳娘是母亲，柳素是女儿', fn:()=>go('deduce_2') },
-      { t:'同一个人——三十年前被「渡」走的柳素，从来没有死', fn:()=>{ S.deduceCorrect = (S.deduceCorrect||0) + 1; go('deduce_2'); } },
-      { t:'毫无关系，只是重名', fn:()=>go('deduce_2') }
+      { t:'母女——柳娘是母亲，柳素是女儿', fn:()=>{ dmark(false); go('deduce_2'); } },
+      { t:'同一个人——三十年前被「渡」走的柳素，从来没有死', fn:()=>{ dmark(true); S.deduceCorrect = (S.deduceCorrect||0) + 1; go('deduce_2'); } },
+      { t:'毫无关系，只是重名', fn:()=>{ dmark(false); go('deduce_2'); } }
     ]
   },
   deduce_2: {
     ch:'第三幕 · 子时之前 · 推理',
     text:()=>`第二问：岑婆靠什么才得不死之身？`,
     choices:()=>[
-      { t:'那张发黄的契书', fn:()=>go('deduce_3') },
-      { t:'供桌暗格里的命灯', fn:()=>{ S.deduceCorrect = (S.deduceCorrect||0) + 1; go('deduce_3'); } },
-      { t:'河神的香火供奉', fn:()=>go('deduce_3') }
+      { t:'那张发黄的契书', fn:()=>{ dmark(false); go('deduce_3'); } },
+      { t:'供桌暗格里的命灯', fn:()=>{ dmark(true); S.deduceCorrect = (S.deduceCorrect||0) + 1; go('deduce_3'); } },
+      { t:'河神的香火供奉', fn:()=>{ dmark(false); go('deduce_3'); } }
     ]
   },
   deduce_3: {
     ch:'第三幕 · 子时之前 · 推理',
     text:()=>`第三问：所谓「渡灯」，渡走的究竟是什么呢？`,
     choices:()=>[
-      { t:'一个孩子的性命', fn:()=>go('deduce_4') },
-      { t:'一魂——一个人的名字', fn:()=>{ S.deduceCorrect = (S.deduceCorrect||0) + 1; go('deduce_4'); } },
-      { t:'渡口的金银与香火', fn:()=>go('deduce_4') }
+      { t:'一个孩子的性命', fn:()=>{ dmark(false); go('deduce_4'); } },
+      { t:'一魂——一个人的名字', fn:()=>{ dmark(true); S.deduceCorrect = (S.deduceCorrect||0) + 1; go('deduce_4'); } },
+      { t:'渡口的金银与香火', fn:()=>{ dmark(false); go('deduce_4'); } }
     ]
   },
   deduce_4: {
     ch:'第三幕 · 子时之前 · 推理',
     text:()=>`第四问：今晚小满被带走，是要她做什么？`,
     choices:()=>[
-      { t:'给河神当新娘', fn:()=>finishDeduce() },
-      { t:'做下一盏灯——替柳素守店十年', fn:()=>{ S.deduceCorrect = (S.deduceCorrect||0) + 1; finishDeduce(); } },
-      { t:'只是一份祭品', fn:()=>finishDeduce() }
+      { t:'给河神当新娘', fn:()=>{ dmark(false); finishDeduce(); } },
+      { t:'做下一盏灯——替柳素守店十年', fn:()=>{ dmark(true); S.deduceCorrect = (S.deduceCorrect||0) + 1; finishDeduce(); } },
+      { t:'只是一份祭品', fn:()=>{ dmark(false); finishDeduce(); } }
     ]
   },
   deduce_res: {
     ch:'第三幕 · 子时之前 · 推理',
     text:()=>{
       const n = S.deduceScore || 0;
-      return `你把四问的答案在心里过了一遍——答对了 ${n} 问。
+      const mk = S.deduceMarks || [];
+      const rf = ['一','二','三','四'].map((c,i)=> mk[i] === undefined ? '' : `第${c}问 ${mk[i] ? '✓' : '✗'}`).filter(Boolean).join('　');
+      return `你把四问的答案在心里过了一遍——答对了 ${n} 问。${rf ? '\n\n' + rf : ''}
 
 ${n === 4 ? '四问全中。这一夜的每一根线头，都在你手里合上了。' : n >= 3 ? '大差不差。你已经看穿了她的把戏。' : n >= 1 ? '还差些火候。有些地方，你只能靠猜。' : '你越理越乱。也许有些事，本来就不该被想明白。'}
 
-◎ 终战开始时，你可以看破「雾隐」${n} 次：她化作水雾的那一回合，你看穿了她的藏身之处——雾隐失效，她照样要挨打，也照样轮到你出手。`;
+◎ 终战开始时，你可以看破「雾隐」${n} 次：她化作水雾的那一回合，你看穿了她的藏身之处——雾隐失效，她照样要挨打，也照样轮到你出手。${n < 4 ? '\n\n（回到渡口后，可以「把四问再想一遍」——代价是心蚀 +1，以新成绩重新计算看破次数。）' : ''}`;
     },
     choices:()=>[{ t:'回到渡口', fn:()=>go('river') }]
   }
@@ -1095,7 +1121,10 @@ function ending(id){
   S.ending = id;
   S.screen = 'ending';
   const isNew = !META.endings[id];
-  if(isNew){ META.endings[id] = Date.now(); saveMeta(); }
+  if(isNew){ META.endings[id] = Date.now(); }
+  META.runs = (META.runs || 0) + 1;
+  const cc = clueCount(); if(cc > (META.bestClues || 0)) META.bestClues = cc;
+  saveMeta();
   S.newEnding = isNew;
   SFX.gong();
   save(); render();
@@ -1311,6 +1340,13 @@ function hagTurn(){
     trimLog(c);
   }
 
+  /* 命灯未灭：每轮结束灯芯替她续命 +3 */
+  if(c.kind === 'hag' && !c.weak && c.hp > 0 && c.hp < c.max){
+    const before = c.hp; c.hp = Math.min(c.max, c.hp + 3);
+    c.log.push(`青铜命灯在她身后亮了一亮——灯芯未灭，伤口缓缓收拢（回复 ${c.hp - before} 点生命）。`);
+    trimLog(c);
+  }
+
   if(c.hp <= 0){ winCombat(); return; }
   if(S.hp <= 0){ deathSave(); return; }
   render();
@@ -1419,6 +1455,14 @@ function paras(t){
   return t.split(/\n+/).map(x => x.trim()).filter(Boolean).map(x => `<p>${x}</p>`).join('');
 }
 
+/* 心蚀氛围层：≥3 视野边缘发暗，≥5 加深，=6 缓慢明灭 */
+function applyPollMood(){
+  let v = document.getElementById('pollveil');
+  if(!v){ v = document.createElement('div'); v.id = 'pollveil'; v.className = 'pollveil'; document.body.appendChild(v); }
+  const p = (S && S.screen === 'play') ? (S.poll || 0) : 0;
+  v.className = 'pollveil' + (p >= 6 ? ' p6' : p >= 5 ? ' p5' : p >= 3 ? ' p3' : '');
+}
+
 function renderTitle(){
   const has = !!loadSave();
   const got = ENDING_ORDER.filter(k=>META.endings[k]).length;
@@ -1432,6 +1476,7 @@ function renderTitle(){
       <div class="sub">寒水渡 · 孤灯客栈 · 一夜之约</div>
       <div class="intro">D&amp;D 5e 单人民俗悬疑跑团 · 手机可玩</div>
       <div class="tprog">结局收集 ${got}/7<div class="tdots">${dots}</div></div>
+      <div class="muted" style="font-size:12.5px;letter-spacing:.04em;margin-top:6px">已走完 ${META.runs||0} 夜 · 最多记下 ${META.bestClues||0}/${TOTAL_CLUES} 条线索${got === ENDING_ORDER.length ? ' · 全结局达成' : ''}</div>
       <div style="width:100%">
         <button class="choice" data-act="new-game">开始新的一局</button>
         ${has ? `<button class="choice" data-act="continue-game">继续上次的旅程</button>` : ''}
@@ -1535,6 +1580,7 @@ function renderEnding(){
 }
 
 function render(){
+  applyPollMood();
   if(!S || S.screen === 'title'){ renderTitle(); return; }
   if(S.screen === 'pick'){ renderPick(); return; }
   if(S.screen === 'ending'){ renderEnding(); return; }
@@ -1624,12 +1670,14 @@ function rulesHTML(){
   <p>在旧河神庙的神龛前可以歇脚一次，花 2 粒生命骰（每粒 d8 + 体质调整值）回复生命。</p>
   <h3>协力者</h3>
   <p>若在客栈留意过哑巴伙计阿灰，最后一战他会握着灯杆出手相助（HP 20，+4 命中 1d6+2）；岑婆也会转而攻击他。</p>
+  <h3>岑婆（终战）</h3>
+  <p>命灯未灭：AC 15，HP 50，+5 命中 2d6+3，每 3 轮「雾隐」；每轮结束时只要命灯还亮着，灯芯就替她续命，回复 3 点生命（至多回到上限）。命灯熄灭后：AC 13，HP 上限 26，+4 命中 1d6+2，且不再续命。</p>
   <h3>心蚀（心灵污染）</h3>
   <p>看见不该看的东西会累积「心蚀」（0–6，封顶 6）：井里的东西、壁画的空白、命灯的火、雾隐……<br>心蚀 ≥3：所有命中与检定 −1（它在看着你）；≥5：每场战斗开始时受 1d4 心灵伤害；=6：渡口多出一条「走向河心」的路。</p>
   <h3>模因：渡灯纹</h3>
   <p>读懂壁画或碑文后，那个纹样就会缠上你：场景里会浮现低语，默念它能换来一个真相（心蚀 +1）；此后每次「雾隐」还会额外受到 2 点心灵伤害。</p>
   <h3>推理（四问）</h3>
-  <p>第三幕前可以「把这一夜想明白」：四道指认题，答得越准，终战看破「雾隐」的次数越多（看破：那一回合雾隐失效，她照样要挨打，也轮到你出手）。</p>
+  <p>第三幕前可以「把这一夜想明白」：四道指认题，答得越准，终战看破「雾隐」的次数越多（看破：那一回合雾隐失效，她照样要挨打，也轮到你出手）。答完会标出哪几问答对；不满意可以花 1 点心蚀「把四问再想一遍」，以新成绩计算看破次数。</p>
   <h3>本模组</h3>
   <p>原创《渡灯》——雨夜投宿、后院纸人、旧河神庙、子时渡灯四幕；共有 7 种结局，可在标题画面查看收集进度。</p>
   <p class="muted">基于 D&amp;D 5e（2014）规则简化，非官方内容。</p>`;
@@ -1642,6 +1690,10 @@ function settingsHTML(){
   ${S ? `<h3>本局</h3>
     <button class="close" data-act="restart-run">重新开始本局（换角色）</button>
     <button class="close" data-act="to-title-2">保存并回到标题</button>` : ''}
+  <h3>存档码（换设备用）</h3>
+  <p style="margin:0 0 8px;font-size:13px;color:#9b9485">进度只存在本机浏览器。换手机或清缓存前，可以导出存档码；在新设备的「设置」里粘贴导入。</p>
+  ${S ? `<button class="close" data-act="export-code">导出存档码</button>` : ''}
+  <button class="close" data-act="import-code">导入存档码</button>
   <p class="muted" style="margin-top:12px">进度自动保存在本机浏览器中；清除浏览器数据会丢失存档。</p>`;
 }
 
@@ -1704,6 +1756,38 @@ document.addEventListener('click', e => {
   if(act === 'open-settings'){ openBook('设置'); return; }
   if(act === 'open-dice'){ openDice(); return; }
   if(act === 'book-tab'){ openBook(el.dataset.tab); return; }
+
+  if(act === 'export-code'){
+    const code = encodeSave();
+    openOverlay(`<div class="modal"><h2>存档码</h2><p>复制下面这段文字，收好。</p>
+      <textarea id="codebox" class="codebox" readonly>${code}</textarea>
+      <button class="close" data-act="copy-code">复制</button>
+      <button class="close" data-act="ov-close">关闭</button></div>`);
+    return;
+  }
+  if(act === 'copy-code'){
+    const cb = document.getElementById('codebox'); let ok = false;
+    try{ cb.focus(); cb.select(); cb.setSelectionRange(0, 999999); ok = document.execCommand('copy'); }catch(e){}
+    try{ if(navigator.clipboard) navigator.clipboard.writeText(cb.value).catch(()=>{}); }catch(e){}
+    toast(ok ? '已复制到剪贴板' : '已选中，请长按复制');
+    return;
+  }
+  if(act === 'import-code'){
+    openOverlay(`<div class="modal"><h2>导入存档码</h2><p>把之前导出的存档码粘贴到下面。</p>
+      <textarea id="importbox" class="codebox" placeholder="DD1-…"></textarea>
+      <button class="close" data-act="do-import">导入</button>
+      <button class="close" data-act="ov-close">取消</button></div>`);
+    return;
+  }
+  if(act === 'do-import'){
+    const ib = document.getElementById('importbox');
+    const d = decodeSave(ib ? ib.value : '');
+    if(!d){ toast('存档码无效，请检查是否复制完整'); return; }
+    _prevHp = null; window.__lastView = null;
+    S = d; closeOverlay(); save(); render();
+    toast('存档已导入 · ' + CHARS[S.charId].name);
+    return;
+  }
 
   if(act === 'toggle-sound'){
     META.sound = !META.sound; saveMeta(); SFX.setEnabled(META.sound); openBook('设置');
