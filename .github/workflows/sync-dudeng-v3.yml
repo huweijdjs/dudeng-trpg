@@ -1,0 +1,25 @@
+name: sync-dudeng-v3
+on:
+  push:
+    paths:
+      - sync-dudeng-trigger.txt
+permissions:
+  contents: write
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download and verify
+        run: |
+          curl -fsSL --retry 3 -o index.html "https://aka.doubaocdn.com/s/HjfWqvXHZo"
+          echo "717305c13158c612123cd6d3f30ea2cbd229d7ebeb70d67996c3b77c7fb3f98a  index.html" | sha256sum -c -
+      - name: Commit and push main
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add index.html
+          if git diff --cached --quiet; then echo "no change"; else git commit -m "feat: 渡灯 v3 打磨（命灯续命/推理回顾重想/心蚀氛围层/存档码/游玩统计）" && git push; fi
+      - name: Publish to gh-pages
+        run: |
+          git push origin HEAD:refs/heads/gh-pages --force
